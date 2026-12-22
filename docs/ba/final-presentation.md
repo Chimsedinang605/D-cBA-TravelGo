@@ -22,7 +22,7 @@
 - **Khẩu hiệu**: *Discover a problem. Create a product. Prove its value.*
 - **Nhóm thực hiện**: `[TBD — Tên các thành viên & vai trò PO / BA / UX / Dev / QA]`
 - **Mentor**: `[TBD]` · **Ngày**: `[TBD]`
-- **Repos**: `devHieu04/travelgo-app` · `devHieu04/travelgo-api` · `ADINEBAN/travel`
+- **Repos**: `devHieu04/travelgo-app` · `devHieu04/travelgo-api` · `Chimsedinang605/D-cBA-TravelGo`
 
 **Gợi ý visual**: Logo TravelGo + ảnh mockup 1 màn hình trang chủ (màu chủ đạo `#00685f` / `#faf8ff`).
 

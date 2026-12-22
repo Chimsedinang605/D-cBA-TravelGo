@@ -6,7 +6,7 @@
 - **Phạm vi đối chiếu**:
   - Backend: `devHieu04/travelgo-api` (`main` @ `5d1abdc`)
   - Frontend: `devHieu04/travelgo-app` (`main` @ `81200c2`)
-  - Tài liệu BA: `ADINEBAN/travel` (`docs/ba/`) & `devHieu04/travelgo-app/docs/ba/` (`REVIEW.md`, `PHASES_4_9.md`)
+  - Tài liệu BA: `Chimsedinang605/D-cBA-TravelGo` (`docs/ba/`) & `devHieu04/travelgo-app/docs/ba/` (`REVIEW.md`, `PHASES_4_9.md`)
 
 > **Nguyên tắc trung thực**: Tài liệu này **không tự điền số liệu phỏng vấn, khảo sát hay tỷ lệ UAT chưa thực hiện**. Mọi chỉ số *Outcome* chưa có dữ liệu đo đều được đánh dấu rõ ràng là `Chưa đo (TBD)`.
 

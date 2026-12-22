@@ -11,9 +11,9 @@ Tài liệu mục lục trung tâm gom **toàn bộ đầu ra của 6 tuần** t
 |---|---|---|
 | [`devHieu04/travelgo-app`](https://github.com/devHieu04/travelgo-app) | Frontend Expo SDK 58 (React Native + Web), Spec Kit, bộ BA chính đã nhập + `REVIEW.md` + `PHASES_4_9.md` | `main` @ `81200c2` (93 commits, 6 merge PRs, 19 issues) |
 | [`devHieu04/travelgo-api`](https://github.com/devHieu04/travelgo-api) | Backend NestJS 12 (ESM) + PostgreSQL 17 + TypeORM, 26 entities, 10 migrations, unit/e2e tests, thiết kế DB | `main` @ `5d1abdc` (38 commits, 6 merge PRs, 12 issues) |
-| [`ADINEBAN/travel`](https://github.com/ADINEBAN/travel) | Kho tài liệu BA gốc (49 file) + gói tài liệu Tuần 6 (mục lục này, AI Skills Kit, Value Assessment, Presentation, Retro) + prototype HTML/CSS/JS cũ (`index.html`, `script.js`, `style.css`) | `main` (repo hiện tại) |
+| [`Chimsedinang605/D-cBA-TravelGo`](https://github.com/Chimsedinang605/D-cBA-TravelGo) | Kho tài liệu BA gốc (49 file) + gói tài liệu Tuần 6 (mục lục này, AI Skills Kit, Value Assessment, Presentation, Retro) + prototype HTML/CSS/JS cũ (`index.html`, `script.js`, `style.css`) | `main` (repo hiện tại) |
 
-> **Lưu ý đồng bộ**: `devHieu04/travelgo-app/docs/ba/README.md` chọn `travelgo-app/docs/ba` làm nơi duy trì chung từ ngày 17/12/2026. Các tệp Tuần 6 mới tạo tại `ADINEBAN/travel/docs/ba/` nên được đồng bộ/PR sang `devHieu04/travelgo-app/docs/ba/` nếu nhóm nộp `travelgo-app` cho giảng viên.
+> **Lưu ý đồng bộ**: `devHieu04/travelgo-app/docs/ba/README.md` chọn `travelgo-app/docs/ba` làm nơi duy trì chung từ ngày 17/12/2026. Các tệp Tuần 6 mới tạo tại `Chimsedinang605/D-cBA-TravelGo/docs/ba/` nên được đồng bộ/PR sang `devHieu04/travelgo-app/docs/ba/` nếu nhóm nộp `travelgo-app` cho giảng viên.
 
 ## 2. Quy tắc giải quyết mâu thuẫn tài liệu
 

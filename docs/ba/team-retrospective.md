@@ -3,7 +3,8 @@
 - **Giai đoạn**: Tuần 6 — Validate & Showcase (*VKU Agile Project Management*)
 - **Ngày họp**: `TBD` *(bản nháp tổng hợp ngày 2026-12-18 từ lịch sử Git, `REVIEW.md`, `PHASES_4_9.md` và kết quả kiểm thử)*
 - **Người điều phối (Scrum Master)**: `TBD`
-- **Thành viên tham dự**: `TBD` *(ghi chú git log hiện có: `devHieu04` / `Nguyễn Duy Hiếu`, `trongnd16092005`, `ADINEBAN` — bổ sung đầy đủ tên & vai trò thực tế của nhóm)*
+- **Người biên soạn tài liệu / BA**: Nguyen Hong (`Chimsedinang605`).
+- **Thành viên tham dự**: `TBD` — bổ sung theo danh sách tham dự thực tế.
 - **Nguyên tắc buổi họp**: Tập trung vào **quy trình, công cụ và quyết định** — **không đổ lỗi cá nhân** (*Retrospective Prime Directive*).
 
 ---
@@ -12,7 +13,7 @@
 
 - **Các mốc chính đã đi qua**:
   1. Khởi tạo thiết kế CSDL & khung 2 repo (`travelgo-api` PR `#1`, `travelgo-app` PR `#1`).
-  2. Xây dựng bộ 49 tài liệu BA gốc tại `ADINEBAN/travel` (`3afa4e1`, 05/12/2026).
+  2. Xây dựng bộ 49 tài liệu BA gốc tại `Chimsedinang605/D-cBA-TravelGo`; Nguyen Hong (`Chimsedinang605`) phụ trách BA và biên soạn tài liệu.
   3. Hoàn thiện MVP đầu cuối (`travelgo-api` PR `#14`, `travelgo-app` PR `#15`) & Spec Kit (`001-save-favorite-places`, 11/12/2026).
   4. Tích hợp SePay Sandbox (`travelgo-api` PR `#16`, `travelgo-app` PR `#17`).
   5. Nhập bộ BA vào `travelgo-app/docs/ba/`, lập bảng đối chiếu gap `REVIEW.md` (17/12/2026) và chốt quyết định `PHASES_4_9.md` (issues `#19–#24`).
@@ -45,7 +46,7 @@
    - 6 issue Phase 4–9 (`travelgo-app` `#19–#24`) vẫn đang `open` dù PR `#25` đã merge.
    - `12_traceability_matrix.md` dùng bộ đánh số UC cũ lệch với `use-cases/UC-01..UC-11`.
    - Một vài câu trong `AGENTS.md` / `constitution.md` vẫn giữ mô tả MVP cũ ("thông báo ngoài MVP") chưa cập nhật theo `PHASES_4_9.md`.
-   - Tài liệu BA tách ở 2 repo (`ADINEBAN/travel` và `devHieu04/travelgo-app/docs/ba/`) nên dễ bị lệch nếu không đồng bộ.
+   - Tài liệu BA tách ở 2 repo (`Chimsedinang605/D-cBA-TravelGo` và `devHieu04/travelgo-app/docs/ba/`) nên dễ bị lệch nếu không đồng bộ.
 6. **Chưa gom sớm AI Skills Kit cho đủ 4 vai (PO, BA, Dev, QA)**: Trước Tuần 6 mới chủ yếu có rule cho Dev (`AGENTS.md`, plugin Expo).
 
 ---
