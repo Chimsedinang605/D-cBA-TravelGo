@@ -6,8 +6,6 @@
 
 Xem [mục lục tài liệu BA](docs/ba/README_BA.md) để đọc PRD, yêu cầu, user story, use case, luồng nghiệp vụ và các tài liệu liên quan.
 
-Các file `index.html`, `script.js`, `style.css` là prototype giao diện đi kèm.
-
 ## Thiết kế giao diện Stitch
 
 Bản export tại [`docs/stitch`](docs/stitch) gồm **25 file HTML** (23 màn hình mobile, một trang prototype tổng và một màn Admin Web), ảnh đi kèm và tài liệu hệ thống thiết kế.
