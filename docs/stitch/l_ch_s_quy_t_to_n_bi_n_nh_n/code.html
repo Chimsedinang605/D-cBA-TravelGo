@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch sử quyết toán &amp; Biên nhận — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline-variant px-page-x py-md flex items-center gap-md">
+      <a href="../chi-phi/ChiPhi.html" aria-label="Quay lại Chi phí" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface">Lịch sử quyết toán &amp; Biên nhận</h1>
+        <p class="font-body text-body-sm text-on-surface-variant">Đà Lạt cùng hội bạn</p>
+      </div>
+    </header>
+
+    <!-- Main Receipts List -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+
+      <!-- Notice -->
+      <div class="bg-surface-secondary rounded-xl border border-outline-variant p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-primary text-[20px] mt-xs shrink-0" aria-hidden="true">receipt_long</span>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+          Các biên nhận xác nhận thủ công là bản ghi nội bộ trong TravelGo, không phải chứng từ giao dịch ngân hàng.
+        </p>
+      </div>
+
+      <!-- Receipt 1: Manual VietQR -->
+      <article class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <span class="inline-flex px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Ghi nhận thủ công</span>
+            <h2 class="font-title text-title-md text-on-surface mt-xs">Huy trả Minh</h2>
+          </div>
+          <span class="font-headline text-headline-md text-primary tabular-nums shrink-0">800.000 ₫</span>
+        </div>
+
+        <div class="bg-surface-secondary rounded-lg p-md border border-outline-variant flex flex-col gap-xs text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Người ghi nhận</span>
+            <span class="font-label text-on-surface">Huy (tự xác nhận)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Thời gian</span>
+            <span class="tabular-nums text-on-surface">01/05/2027 • 09:15</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Mã tham chiếu</span>
+            <span class="font-mono text-on-surface">TRAVELGO-HUY-MINH</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Ghi chú</span>
+            <span class="text-on-surface">Quyết toán tiền Homestay &amp; ăn tối</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="shareReceipt(&#39;Huy trả Minh 800.000 ₫&#39;)" class="w-full min-h-[44px] rounded-md bg-surface-secondary border border-outline-variant text-primary font-label text-label-md flex items-center justify-center gap-xs hover:bg-surface-accent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+          <span>Chia sẻ biên nhận vào nhóm</span>
+        </button>
+      </article>
+
+      <!-- Receipt 2: SePay Sandbox -->
+      <article class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <span class="inline-flex px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Thử nghiệm Sandbox</span>
+            <h2 class="font-title text-title-md text-on-surface mt-xs">An góp quỹ nhóm</h2>
+          </div>
+          <span class="font-headline text-headline-md text-primary tabular-nums shrink-0">500.000 ₫</span>
+        </div>
+
+        <div class="bg-surface-secondary rounded-lg p-md border border-outline-variant flex flex-col gap-xs text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Người ghi nhận</span>
+            <span class="font-label text-on-surface">SePay Sandbox (Thử nghiệm)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Thời gian</span>
+            <span class="tabular-nums text-on-surface">30/04/2027 • 14:20</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Mã tham chiếu</span>
+            <span class="font-mono text-on-surface">SBX-DALAT-500K</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-on-surface-variant">Ghi chú</span>
+            <span class="text-on-surface">Đóng quỹ đợt 1 (Không chuyển tiền thật)</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="shareReceipt(&#39;An góp quỹ thử nghiệm 500.000 ₫&#39;)" class="w-full min-h-[44px] rounded-md bg-surface-secondary border border-outline-variant text-primary font-label text-label-md flex items-center justify-center gap-xs hover:bg-surface-accent">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+          <span>Chia sẻ biên nhận vào nhóm</span>
+        </button>
+      </article>
+
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-variant px-page-x py-md z-30">
+      <a href="../chi-phi/ChiPhi.html" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center hover:bg-primary-dark">
+        Về sổ chi
+      </a>
+    </div>
+
+    <!-- Toast -->
+    <div id="rc-toast" hidden class="fixed bottom-[88px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-50">
+      <span id="rc-toast-text" class="font-body text-body-md">Đã chia sẻ biên nhận vào nhóm.</span>
+      <button type="button" onclick="document.getElementById(&#39;rc-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    function shareReceipt(label) {
+      const t = document.getElementById('rc-toast');
+      document.getElementById('rc-toast-text').textContent = 'Đã chia sẻ biên nhận "' + label + '" vào nhóm.';
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 2800);
+    }
+  </script>
+
+
+</body></html>

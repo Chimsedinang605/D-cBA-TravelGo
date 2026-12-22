@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelGo Admin — Quản trị hệ thống</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Sidebar (240px) -->
+    <aside class="w-[240px] shrink-0 bg-surface border-r border-outline-variant flex flex-col justify-between p-lg">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-sm px-sm">
+          <div class="w-10 h-10 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-on-surface">TravelGo</p>
+            <p class="font-label text-label-sm text-primary">Quản trị viên</p>
+          </div>
+        </div>
+
+        <nav aria-label="Menu quản trị" class="flex flex-col gap-xs">
+          <button type="button" data-sec="overview" onclick="switchAdminSection(&#39;overview&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg bg-mint text-on-mint font-label text-label-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Tổng quan</span>
+          </button>
+          <button type="button" data-sec="places" onclick="switchAdminSection(&#39;places&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">place</span>
+            <span>Địa điểm</span>
+          </button>
+          <button type="button" data-sec="reports" onclick="switchAdminSection(&#39;reports&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center justify-between text-left">
+            <span class="inline-flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span>
+              <span>Báo sai</span>
+            </span>
+            <span class="px-sm py-1 rounded-full bg-error text-on-primary font-label text-label-sm tabular-nums">2</span>
+          </button>
+          <button type="button" data-sec="users" onclick="switchAdminSection(&#39;users&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Người dùng</span>
+          </button>
+          <button type="button" data-sec="funds" onclick="switchAdminSection(&#39;funds&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+            <span>Sổ quỹ</span>
+          </button>
+          <button type="button" data-sec="settlements" onclick="switchAdminSection(&#39;settlements&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            <span>Trả nợ</span>
+          </button>
+          <button type="button" data-sec="audit" onclick="switchAdminSection(&#39;audit&#39;, this)" class="admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span>Kiểm toán</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-md rounded-xl bg-surface-secondary border border-outline-variant">
+        <p class="font-label text-label-sm text-on-surface">Biên tập viên: Thảo</p>
+        <p class="font-body text-body-sm text-on-surface-variant mt-1">Phiên làm việc nội bộ</p>
+      </div>
+    </aside>
+
+    <!-- Main Desktop Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline-variant px-xl py-lg flex items-center justify-between gap-lg">
+        <div>
+          <h1 id="admin-page-title" class="font-headline text-headline-lg text-on-surface">Tổng quan vận hành</h1>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Cập nhật lúc 08:40 • 30/04/2027</p>
+        </div>
+        <div class="flex items-center gap-md">
+          <span class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Hệ thống ổn định</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-xl pb-24 flex flex-col gap-xl max-w-[1160px]">
+
+        <!-- 1. Tổng quan -->
+        <section id="sec-overview" class="admin-sec flex flex-col gap-xl">
+          <div class="grid grid-cols-4 gap-lg">
+            <div class="bg-surface rounded-xl border border-outline-variant p-lg">
+              <p class="font-body text-body-sm text-on-surface-variant">Chuyến đi đang hoạt động</p>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-xs">128</p>
+              <p class="font-body text-body-sm text-primary mt-xs">+12 tuần này</p>
+            </div>
+            <div class="bg-surface rounded-xl border border-outline-variant p-lg">
+              <p class="font-body text-body-sm text-on-surface-variant">Địa điểm đã xác minh</p>
+              <p class="font-headline text-headline-lg text-primary tabular-nums mt-xs">342</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-xs">Đà Lạt, Nha Trang, Huế</p>
+            </div>
+            <div class="bg-surface rounded-xl border border-outline-variant p-lg">
+              <p class="font-body text-body-sm text-on-surface-variant">Báo sai chờ duyệt</p>
+              <p class="font-headline text-headline-lg text-error tabular-nums mt-xs">2</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-xs">Từ người dùng ứng dụng</p>
+            </div>
+            <div class="bg-surface rounded-xl border border-outline-variant p-lg">
+              <p class="font-body text-body-sm text-on-surface-variant">Tổng quỹ nhóm đang mở</p>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums mt-xs">84.500.000 ₫</p>
+              <p class="font-body text-body-sm text-primary mt-xs">42 nhóm đã xác nhận</p>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Việc cần xử lý hôm nay</h2>
+            <div class="divide-y divide-outline-variant">
+              <div class="py-md flex items-center justify-between gap-md">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Báo sai giờ mở cửa: Cà phê Túi Mơ To</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Người báo: Minh • Đề xuất đổi thành 06:30 – 22:00 cuối tuần</p>
+                </div>
+                <button type="button" onclick="switchAdminSection(&#39;reports&#39;, document.querySelector(&#39;[data-sec=reports]&#39;))" class="min-h-[40px] px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-md">Xem báo sai</button>
+              </div>
+              <div class="py-md flex items-center justify-between gap-md">
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Đối soát quỹ nhóm Đà Lạt cùng hội bạn</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Đã xác nhận: 2.000.000 ₫ • Số dư hiện tại: 400.000 ₫</p>
+                </div>
+                <button type="button" onclick="switchAdminSection(&#39;funds&#39;, document.querySelector(&#39;[data-sec=funds]&#39;))" class="min-h-[40px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant text-primary font-label text-label-md">Mở Sổ quỹ</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Địa điểm -->
+        <section id="sec-places" hidden class="admin-sec flex flex-col gap-lg">
+          <div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-secondary border-b border-outline-variant">
+                <tr>
+                  <th class="p-lg font-label text-label-md text-on-surface">Tên địa điểm</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Điểm đến</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Chi phí tham khảo</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Trạng thái</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Cà phê Túi Mơ To</td>
+                  <td class="p-lg font-body text-body-md text-on-surface-variant">Đà Lạt</td>
+                  <td class="p-lg font-body text-body-md text-on-surface tabular-nums">60.000 ₫/người</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đã xác minh</span></td>
+                  <td class="p-lg"><button type="button" onclick="adminToast(&#39;Đã mở chỉnh sửa Cà phê Túi Mơ To.&#39;)" class="min-h-[36px] px-md py-1 rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">Sửa</button></td>
+                </tr>
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Lẩu Gà Lá É Tao Ngộ</td>
+                  <td class="p-lg font-body text-body-md text-on-surface-variant">Đà Lạt</td>
+                  <td class="p-lg font-body text-body-md text-on-surface tabular-nums">200.000 ₫/người</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đã xác minh</span></td>
+                  <td class="p-lg"><button type="button" onclick="adminToast(&#39;Đã mở chỉnh sửa Lẩu Gà Lá É Tao Ngộ.&#39;)" class="min-h-[36px] px-md py-1 rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">Sửa</button></td>
+                </tr>
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Đồi Chè Cầu Đất</td>
+                  <td class="p-lg font-body text-body-md text-on-surface-variant">Đà Lạt</td>
+                  <td class="p-lg font-body text-body-md text-on-surface tabular-nums">Miễn phí</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đã xác minh</span></td>
+                  <td class="p-lg"><button type="button" onclick="adminToast(&#39;Đã mở chỉnh sửa Đồi Chè Cầu Đất.&#39;)" class="min-h-[36px] px-md py-1 rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">Sửa</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. Báo sai -->
+        <section id="sec-reports" hidden class="admin-sec flex flex-col gap-md">
+          <div class="bg-surface rounded-xl border border-outline-variant p-lg flex items-center justify-between gap-lg">
+            <div>
+              <span class="px-sm py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Chờ duyệt</span>
+              <h2 class="font-title text-title-md text-on-surface mt-xs">Cà phê Túi Mơ To — Sai giờ mở cửa</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Người báo: Minh • Ghi chú: &#34;Quán mở đến 22:00 cuối tuần&#34;</p>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <button type="button" onclick="adminToast(&#39;Đã duyệt cập nhật giờ mở cửa mới.&#39;)" class="min-h-[40px] px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-md">Duyệt sửa</button>
+              <button type="button" onclick="adminToast(&#39;Đã bỏ qua báo sai này.&#39;)" class="min-h-[40px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-md text-on-surface">Bỏ qua</button>
+            </div>
+          </div>
+
+          <div class="bg-surface rounded-xl border border-outline-variant p-lg flex items-center justify-between gap-lg">
+            <div>
+              <span class="px-sm py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Chờ duyệt</span>
+              <h2 class="font-title text-title-md text-on-surface mt-xs">Chợ đêm Đà Lạt — Giá tham khảo thay đổi</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Người báo: Lan • Ghi chú: &#34;Mức chi trung bình khoảng 80.000 ₫/người&#34;</p>
+            </div>
+            <div class="flex items-center gap-sm shrink-0">
+              <button type="button" onclick="adminToast(&#39;Đã duyệt cập nhật giá tham khảo.&#39;)" class="min-h-[40px] px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-md">Duyệt sửa</button>
+              <button type="button" onclick="adminToast(&#39;Đã bỏ qua báo sai này.&#39;)" class="min-h-[40px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-md text-on-surface">Bỏ qua</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Người dùng -->
+        <section id="sec-users" hidden class="admin-sec flex flex-col gap-lg">
+          <div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-secondary border-b border-outline-variant">
+                <tr>
+                  <th class="p-lg font-label text-label-md text-on-surface">Họ tên</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Số điện thoại</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Số chuyến đi</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Minh</td>
+                  <td class="p-lg font-mono text-body-md text-on-surface-variant tabular-nums">0912 345 678</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">3</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Hoạt động</span></td>
+                </tr>
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Lan</td>
+                  <td class="p-lg font-mono text-body-md text-on-surface-variant tabular-nums">0988 112 233</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">2</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Hoạt động</span></td>
+                </tr>
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Huy</td>
+                  <td class="p-lg font-mono text-body-md text-on-surface-variant tabular-nums">0903 445 566</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">1</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Hoạt động</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. Sổ quỹ -->
+        <section id="sec-funds" hidden class="admin-sec flex flex-col gap-lg">
+          <div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-secondary border-b border-outline-variant">
+                <tr>
+                  <th class="p-lg font-label text-label-md text-on-surface">Chuyến đi</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Đã xác nhận</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Đã chi từ quỹ</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Số dư</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Đà Lạt cùng hội bạn</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">2.000.000 ₫</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">1.600.000 ₫</td>
+                  <td class="p-lg font-headline text-title-md text-primary tabular-nums">400.000 ₫</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đang mở</span></td>
+                </tr>
+                <tr>
+                  <td class="p-lg font-title text-title-md text-on-surface">Nha Trang 2 ngày</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">3.000.000 ₫</td>
+                  <td class="p-lg font-body text-body-md tabular-nums">2.800.000 ₫</td>
+                  <td class="p-lg font-headline text-title-md text-on-surface tabular-nums">200.000 ₫</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Đã đóng quỹ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. Trả nợ -->
+        <section id="sec-settlements" hidden class="admin-sec flex flex-col gap-lg">
+          <div class="bg-surface rounded-xl border border-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-secondary border-b border-outline-variant">
+                <tr>
+                  <th class="p-lg font-label text-label-md text-on-surface">Mã tham chiếu</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Giao dịch</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Số tiền</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Hình thức</th>
+                  <th class="p-lg font-label text-label-md text-on-surface">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="p-lg font-mono text-body-md tabular-nums">TG-DL-8001</td>
+                  <td class="p-lg font-title text-title-md text-on-surface">Huy → Minh</td>
+                  <td class="p-lg font-headline text-title-md text-primary tabular-nums">800.000 ₫</td>
+                  <td class="p-lg font-body text-body-md">VietQR thủ công</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Chờ xác nhận</span></td>
+                </tr>
+                <tr>
+                  <td class="p-lg font-mono text-body-md tabular-nums">SB-DL-8002</td>
+                  <td class="p-lg font-title text-title-md text-on-surface">An → Minh</td>
+                  <td class="p-lg font-headline text-title-md text-primary tabular-nums">800.000 ₫</td>
+                  <td class="p-lg font-body text-body-md">SePay Sandbox</td>
+                  <td class="p-lg"><span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đã khớp thử nghiệm</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. Kiểm toán -->
+        <section id="sec-audit" hidden class="admin-sec flex flex-col gap-md">
+          <div class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+            <div class="p-lg flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Minh đã xác nhận khoản góp quỹ 500.000 ₫ của Lan</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Chuyến đi: Đà Lạt cùng hội bạn • Chủ chuyến xác nhận thủ công</p>
+              </div>
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">30/04/2027 08:35</span>
+            </div>
+            <div class="p-lg flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Minh cấp quyền Biên tập viên cho Lan</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Chuyến đi: Đà Lạt cùng hội bạn • Thành viên &amp; phân quyền</p>
+              </div>
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">29/04/2027 21:10</span>
+            </div>
+            <div class="p-lg flex items-center justify-between">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Biên tập viên Thảo đã xác minh địa điểm Cà phê Túi Mơ To</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Danh mục địa điểm Đà Lạt</p>
+              </div>
+              <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">28/04/2027 14:20</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Admin Toast -->
+    <div id="admin-toast" hidden class="fixed bottom-6 right-6 bg-on-surface text-surface px-lg py-md rounded-lg flex items-center gap-md z-50">
+      <span id="admin-toast-text" class="font-body text-body-md">Đã cập nhật.</span>
+      <button type="button" onclick="document.getElementById(&#39;admin-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    const titles = {
+      overview: 'Tổng quan vận hành',
+      places: 'Quản lý địa điểm',
+      reports: 'Duyệt báo sai thông tin',
+      users: 'Quản lý người dùng',
+      funds: 'Theo dõi Sổ quỹ nhóm',
+      settlements: 'Theo dõi Trả nợ & Quyết toán',
+      audit: 'Nhật ký kiểm toán hệ thống'
+    };
+
+    function switchAdminSection(sec, btn) {
+      document.querySelectorAll('.admin-sec').forEach(el => {
+        el.hidden = el.id !== 'sec-' + sec;
+      });
+      document.querySelectorAll('.admin-nav-btn').forEach(b => {
+        b.className = 'admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center justify-between text-left';
+        if (b.dataset.sec !== 'reports') {
+          b.className = 'admin-nav-btn min-h-[44px] px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-secondary font-label text-label-md flex items-center gap-sm text-left';
+        }
+      });
+      if (btn) {
+        btn.className = btn.dataset.sec === 'reports'
+          ? 'admin-nav-btn min-h-[44px] px-md py-sm rounded-lg bg-mint text-on-mint font-label text-label-md flex items-center justify-between text-left'
+          : 'admin-nav-btn min-h-[44px] px-md py-sm rounded-lg bg-mint text-on-mint font-label text-label-md flex items-center gap-sm text-left';
+      }
+      document.getElementById('admin-page-title').textContent = titles[sec] || 'Quản trị';
+    }
+
+    function adminToast(msg) {
+      const toast = document.getElementById('admin-toast');
+      document.getElementById('admin-toast-text').textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3000);
+    }
+  </script>
+
+
+</body></html>

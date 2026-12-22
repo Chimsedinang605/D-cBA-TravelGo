@@ -1,0 +1,676 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết chuyến đi — Lịch trình — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Trip Hero Cover (Compact header photo at top of trip) -->
+    <header class="relative bg-surface border-b border-outline-variant">
+      <div class="relative h-[160px] w-full">
+        <img src="images/image_1.png" alt="Đà Lạt cùng hội bạn" class="w-full h-full object-cover">
+        <div class="absolute inset-x-0 top-0 p-lg flex items-center justify-between">
+          <a href="../tong-quan/TongQuan.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Quay lại Tổng quan" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface border border-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex items-center gap-xs">
+            <a href="../thong-bao/ThongBao.html" aria-label="Thông báo (2 chưa đọc)" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface border border-outline-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span class="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-error text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+            </a>
+            <a href="../tao-chuyen-di/TaoChuyenDi.html" aria-label="Sửa thông tin chuyến đi" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface border border-outline-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-page-x pt-lg pb-md flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <div class="flex items-center gap-xs mb-xs">
+              <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Sắp khởi hành</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027 • 3 ngày</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Đà Lạt cùng hội bạn</h1>
+          </div>
+          <button type="button" id="trip-role-btn" onclick="cycleTripRole()" class="min-h-[36px] px-md py-1 rounded-full bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary shrink-0">
+            Chủ chuyến
+          </button>
+        </div>
+
+        <!-- Member avatars + entry to Thành viên -->
+        <a href="../thanh-vien/ThanhVien.html" class="flex items-center justify-between p-sm rounded-lg bg-surface-secondary border border-outline-variant hover:bg-surface-accent transition-colors min-h-[44px]">
+          <div class="flex items-center gap-sm">
+            <div class="flex -space-x-2">
+              <span class="w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-surface flex items-center justify-center font-label text-label-sm">M</span>
+              <span class="w-8 h-8 rounded-full bg-surface-accent text-on-surface-accent border-2 border-surface flex items-center justify-center font-label text-label-sm">L</span>
+              <span class="w-8 h-8 rounded-full bg-mint text-on-mint border-2 border-surface flex items-center justify-center font-label text-label-sm">H</span>
+              <span class="w-8 h-8 rounded-full bg-surface text-on-surface border-2 border-outline-variant flex items-center justify-center font-label text-label-sm">A</span>
+            </div>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Minh, Lan, Huy, An</span>
+          </div>
+          <span class="inline-flex items-center gap-xs font-label text-label-md text-primary" data-design-text-token="label-md">
+            Thành viên
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </span>
+        </a>
+
+        <!-- 3 Trip Tabs: Lịch trình | Chi phí | Hành lý -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          <div role="tablist" aria-label="Chi tiết chuyến đi" class="grid grid-cols-3 bg-surface-secondary p-xs rounded-lg border border-outline-variant">
+            <a role="tab" aria-selected="true" href="../lich-trinh/LichTrinh.html" class="min-h-[40px] px-md py-sm rounded-md bg-surface text-primary font-label text-label-md flex items-center justify-center">
+              <span data-design-text-token="label-md">Lịch trình</span>
+            </a>
+            <a role="tab" aria-selected="false" href="../chi-phi/ChiPhi.html" class="min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center">
+              <span data-design-text-token="label-md">Chi phí</span>
+            </a>
+            <a role="tab" aria-selected="false" href="../hanh-ly/HanhLy.html" class="min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center">
+              <span data-design-text-token="label-md">Hành lý</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Itinerary Content -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+
+      <!-- Quick Entry Links from Itinerary -->
+      <div class="grid grid-cols-2 gap-sm" aria-label="Công cụ chuyến đi">
+        <a href="../binh-chon/BinhChon.html" class="min-h-[44px] px-md py-sm rounded-lg bg-surface border border-outline-variant flex items-center gap-sm hover:bg-surface-secondary transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">how_to_vote</span>
+          <span class="font-label text-label-md text-on-surface truncate">Đề xuất &amp; Bình chọn</span>
+        </a>
+        <a href="../nhat-ky-vi-tri/NhatKyViTri.html" class="min-h-[44px] px-md py-sm rounded-lg bg-surface border border-outline-variant flex items-center gap-sm hover:bg-surface-secondary transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">edit_note</span>
+          <span class="font-label text-label-md text-on-surface truncate">Nhật ký &amp; Vị trí</span>
+        </a>
+        <a href="../ngoai-tuyen/NgoaiTuyen.html" class="min-h-[44px] px-md py-sm rounded-lg bg-surface border border-outline-variant flex items-center gap-sm hover:bg-surface-secondary transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">offline_pin</span>
+          <span class="font-label text-label-md text-on-surface truncate">Lưu ngoại tuyến</span>
+        </a>
+        <button type="button" onclick="openDayMapModal()" class="min-h-[44px] px-md py-sm rounded-lg bg-surface border border-outline-variant flex items-center gap-sm hover:bg-surface-secondary transition-colors text-left">
+          <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">map</span>
+          <span class="font-label text-label-md text-on-surface truncate">Bản đồ trong ngày</span>
+        </button>
+      </div>
+
+      <!-- Day Selector Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Chọn ngày">
+        <button type="button" data-day="1" onclick="selectDay(1)" class="day-chip min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">
+          Ngày 1 (30/04)
+        </button>
+        <button type="button" data-day="2" onclick="selectDay(2)" class="day-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">
+          Ngày 2 (01/05)
+        </button>
+        <button type="button" data-day="3" onclick="selectDay(3)" class="day-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">
+          Ngày 3 (02/05)
+        </button>
+      </div>
+
+      <!-- Action Bar: Thêm hoạt động & Dùng lịch trình mẫu -->
+      <div id="itinerary-edit-bar" class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="openAddActivitySheet()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-md bg-primary text-on-primary hover:bg-primary-dark transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Thêm hoạt động</span>
+        </button>
+        <button type="button" onclick="applySampleItinerary()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-md bg-surface-secondary text-on-surface-secondary border border-outline-variant hover:bg-surface-accent transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">menu_book</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Dùng lịch trình mẫu</span>
+        </button>
+      </div>
+
+      <!-- Timeline: Added Activities (Day 1) -->
+      <section id="day-1-panel" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Hoạt động đã thêm</h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dự trù không cộng sổ chi</span>
+        </div>
+
+        <div id="day-1-list" class="flex flex-col gap-md">
+          <article id="act-card-1" class="activity-card bg-surface rounded-xl border border-outline-variant p-lg flex gap-md items-start">
+            <div class="w-[56px] shrink-0 pt-xs">
+              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">08:30</span>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30 phút</p>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nhận phòng Homestay Đồi Thông</h3>
+                <button type="button" onclick="openItemMenu(&#39;act-card-1&#39;, &#39;Nhận phòng Homestay Đồi Thông&#39;)" aria-label="Tùy chọn hoạt động" class="w-8 h-8 rounded-full hover:bg-surface-secondary flex items-center justify-center text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                Đường Đặng Thái Thân, Đà Lạt
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dự trù: 0 ₫/người (đã trả phòng)</p>
+            </div>
+          </article>
+
+          <article id="act-card-2" class="activity-card bg-surface rounded-xl border border-outline-variant p-lg flex gap-md items-start">
+            <div class="w-[56px] shrink-0 pt-xs">
+              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">15:00</span>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">1g 30p</p>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Cà phê Túi Mơ To &amp; ngắm thung lũng</h3>
+                <button type="button" onclick="openItemMenu(&#39;act-card-2&#39;, &#39;Cà phê Túi Mơ To&#39;)" aria-label="Tùy chọn hoạt động" class="w-8 h-8 rounded-full hover:bg-surface-secondary flex items-center justify-center text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                Hẻm 31 Sào Nam, Phường 11
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dự trù: 60.000 ₫/người (240.000 ₫/nhóm)</p>
+            </div>
+          </article>
+
+          <article id="act-card-3" class="activity-card bg-surface rounded-xl border border-outline-variant p-lg flex gap-md items-start">
+            <div class="w-[56px] shrink-0 pt-xs">
+              <span class="font-headline text-title-md text-primary tabular-nums" data-design-text-token="title-md">19:00</span>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">1g 30p</p>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ăn tối Lẩu Gà Lá É Tao Ngộ</h3>
+                <button type="button" onclick="openItemMenu(&#39;act-card-3&#39;, &#39;Ăn tối Lẩu Gà Lá É Tao Ngộ&#39;)" aria-label="Tùy chọn hoạt động" class="w-8 h-8 rounded-full hover:bg-surface-secondary flex items-center justify-center text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                Đường 3 Tháng 4, Đà Lạt
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dự trù: 200.000 ₫/người (800.000 ₫/nhóm)</p>
+            </div>
+          </article>
+
+          <!-- Unscheduled Activity Example -->
+          <article id="act-card-4" class="activity-card bg-surface-secondary rounded-xl border border-outline-variant p-lg flex gap-md items-start">
+            <div class="w-[56px] shrink-0 pt-xs">
+              <span class="px-sm py-1 rounded-md bg-surface border border-outline-variant font-label text-label-sm text-on-surface-variant inline-block">Chưa đặt giờ</span>
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-xs">
+              <div class="flex items-start justify-between gap-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dạo quảng trường Lâm Viên</h3>
+                <button type="button" onclick="openItemMenu(&#39;act-card-4&#39;, &#39;Dạo quảng trường Lâm Viên&#39;)" aria-label="Tùy chọn hoạt động" class="w-8 h-8 rounded-full hover:bg-surface flex items-center justify-center text-on-surface-variant shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+                </button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-xs" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                Đường Trần Quốc Toản, Đà Lạt
+              </p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Thời lượng: 1 giờ • Dự trù: 0 ₫/người</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Clearly distinguished Suggestions Not Yet Added -->
+        <div class="pt-md flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Gợi ý chưa thêm</h2>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Do đội ngũ biên soạn</span>
+          </div>
+
+          <article id="suggestion-1" class="bg-surface-secondary rounded-xl border border-dashed border-outline p-lg flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Gợi ý • 20:45</span>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dạo chợ đêm Đà Lạt</h3>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dự kiến: 200.000 ₫</p>
+            </div>
+            <button type="button" onclick="promoteSuggestion(&#39;suggestion-1&#39;, &#39;20:45&#39;, &#39;Dạo chợ đêm Đà Lạt&#39;, &#39;Chợ đêm Đà Lạt&#39;, &#39;200.000 ₫&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-surface border border-outline-variant text-primary font-label text-label-md hover:bg-mint transition-colors shrink-0">
+              + Thêm vào lịch
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Day 2 Panel -->
+      <section id="day-2-panel" hidden class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ngày 2 — 01/05/2027</h2>
+        <article class="bg-surface rounded-xl border border-outline-variant p-lg flex gap-md items-start">
+          <div class="w-[52px] shrink-0 pt-xs">
+            <span class="font-headline text-title-md text-primary tabular-nums">05:30</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-xs">
+            <h3 class="font-title text-title-md text-on-surface">Săn mây Cầu Đất</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Đồi chè Cầu Đất, Xuân Trường</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Dự kiến: 400.000 ₫ (thuê xe)</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Day 3 Panel -->
+      <section id="day-3-panel" hidden class="flex flex-col gap-md">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ngày 3 — 02/05/2027</h2>
+        <article class="bg-surface rounded-xl border border-outline-variant p-lg flex gap-md items-start">
+          <div class="w-[52px] shrink-0 pt-xs">
+            <span class="font-headline text-title-md text-primary tabular-nums">09:00</span>
+          </div>
+          <div class="flex-1 flex flex-col gap-xs">
+            <h3 class="font-title text-title-md text-on-surface">Mua đặc sản &amp; trả phòng</h3>
+            <p class="font-body text-body-sm text-on-surface-variant">Trung tâm Đà Lạt</p>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Dự kiến: 300.000 ₫</p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sheet: Thêm hoạt động -->
+    <div id="activity-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thêm hoạt động mới</h2>
+          <button type="button" onclick="closeAddActivitySheet()" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form onsubmit="saveActivity(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Tên hoạt động</span>
+            <input id="act-name" type="text" required placeholder="Ví dụ: Tham quan Thung Lũng Tình Yêu" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Địa điểm</span>
+            <input id="act-place" type="text" placeholder="Ví dụ: Phường 8, Đà Lạt" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Giờ (HH:mm)</span>
+              <input id="act-time" type="text" value="10:30" placeholder="Chưa đặt giờ" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Dự trù / người (₫)</span>
+              <input id="act-cost" type="text" value="150.000" placeholder="0" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+          <label class="flex items-center gap-sm min-h-[44px] cursor-pointer">
+            <input id="act-unscheduled" type="checkbox" onchange="toggleUnscheduledInput()" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface">Chưa đặt giờ cụ thể</span>
+          </label>
+          <button type="submit" class="mt-sm w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors">
+            Lưu hoạt động
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Tùy chọn hoạt động (Sắp xếp / Góp ý / Xóa) -->
+    <div id="item-menu-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="item-menu-title" class="font-headline text-headline-md text-on-surface truncate">Tùy chọn hoạt động</h2>
+          <button type="button" onclick="closeItemMenu()" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <button type="button" onclick="editSelectedItem()" class="edit-only-action w-full min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md flex items-center gap-md hover:bg-surface-accent">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">edit</span>
+            <span>Sửa hoạt động</span>
+          </button>
+          <button type="button" onclick="moveItem(-1)" class="edit-only-action w-full min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md flex items-center gap-md hover:bg-surface-accent">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">arrow_upward</span>
+            <span>Đưa lên trước</span>
+          </button>
+          <button type="button" onclick="moveItem(1)" class="edit-only-action w-full min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md flex items-center gap-md hover:bg-surface-accent">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">arrow_downward</span>
+            <span>Đưa xuống sau</span>
+          </button>
+          <button type="button" onclick="openFeedbackSheet()" class="w-full min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md flex items-center gap-md hover:bg-surface-accent">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">chat_bubble_outline</span>
+            <span>Góp ý cho hoạt động này</span>
+          </button>
+          <button type="button" onclick="removeSelectedItem()" class="edit-only-action w-full min-h-[44px] px-lg py-sm rounded-md bg-error-container text-on-error-container font-label text-label-md flex items-center gap-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+            <span>Xóa khỏi lịch</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Góp ý hoạt động -->
+    <div id="feedback-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 id="feedback-title" class="font-headline text-headline-md text-on-surface truncate">Góp ý hoạt động</h2>
+          <button type="button" onclick="closeFeedbackSheet()" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="bg-surface-secondary rounded-lg p-md border border-outline-variant">
+          <p class="font-label text-label-sm text-primary">Lan • 12 phút trước</p>
+          <p class="font-body text-body-md text-on-surface mt-1">Nên đi sớm hơn 15 phút để dễ gửi xe.</p>
+        </div>
+        <form onsubmit="submitFeedback(event)" class="flex flex-col gap-md">
+          <input id="feedback-input" type="text" required placeholder="Nhập góp ý của bạn cho nhóm..." class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="submit" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">Gửi góp ý</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Bản đồ các điểm trong ngày -->
+    <div id="day-map-modal" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Bản đồ Ngày 1 (30/04)</h2>
+          <button type="button" onclick="closeDayMapModal()" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="bg-surface-secondary rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary">3 điểm đã đặt giờ • Đà Lạt</span>
+            <span class="font-body text-body-sm text-on-surface-variant">© OpenStreetMap</span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <div class="p-md rounded-lg bg-surface border border-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">1. Homestay Đồi Thông</span>
+              <span class="font-label text-label-sm text-primary tabular-nums">08:30</span>
+            </div>
+            <div class="p-md rounded-lg bg-surface border border-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">2. Cà phê Túi Mơ To</span>
+              <span class="font-label text-label-sm text-primary tabular-nums">15:00</span>
+            </div>
+            <div class="p-md rounded-lg bg-surface border border-outline-variant flex items-center justify-between">
+              <span class="font-title text-title-md text-on-surface">3. Lẩu Gà Lá É Tao Ngộ</span>
+              <span class="font-label text-label-sm text-primary tabular-nums">19:00</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="closeDayMapModal()" class="w-full min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">Đóng bản đồ</button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="itinerary-toast" hidden class="fixed bottom-[24px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-50">
+      <span id="itinerary-toast-text" class="font-body text-body-md">Đã cập nhật lịch trình.</span>
+      <button type="button" onclick="document.getElementById(&#39;itinerary-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    let selectedCardId = null;
+    let selectedCardTitle = '';
+
+    function selectDay(day) {
+      document.querySelectorAll('.day-chip').forEach(btn => {
+        const isTarget = parseInt(btn.dataset.day, 10) === day;
+        btn.className = isTarget
+          ? 'day-chip min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0'
+          : 'day-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0';
+      });
+      [1, 2, 3].forEach(d => {
+        document.getElementById('day-' + d + '-panel').hidden = d !== day;
+      });
+    }
+
+    function openAddActivitySheet() {
+      document.getElementById('activity-sheet').hidden = false;
+    }
+
+    function closeAddActivitySheet() {
+      document.getElementById('activity-sheet').hidden = true;
+    }
+
+    function toggleUnscheduledInput() {
+      const checked = document.getElementById('act-unscheduled').checked;
+      const timeInput = document.getElementById('act-time');
+      timeInput.disabled = checked;
+      timeInput.value = checked ? '' : '10:30';
+    }
+
+    function openItemMenu(cardId, title) {
+      selectedCardId = cardId;
+      selectedCardTitle = title;
+      document.getElementById('item-menu-title').textContent = title;
+      document.getElementById('item-menu-sheet').hidden = false;
+    }
+
+    function closeItemMenu() {
+      document.getElementById('item-menu-sheet').hidden = true;
+    }
+
+    function moveItem(dir) {
+      const card = document.getElementById(selectedCardId);
+      if (!card) return;
+      const list = card.parentElement;
+      if (dir < 0 && card.previousElementSibling) {
+        list.insertBefore(card, card.previousElementSibling);
+      } else if (dir > 0 && card.nextElementSibling) {
+        list.insertBefore(card.nextElementSibling, card);
+      }
+      closeItemMenu();
+      showToast('Đã đổi thứ tự "' + selectedCardTitle + '".');
+    }
+
+    function removeSelectedItem() {
+      const card = document.getElementById(selectedCardId);
+      if (card) card.remove();
+      closeItemMenu();
+      showToast('Đã xóa "' + selectedCardTitle + '" khỏi lịch.');
+    }
+
+    function openFeedbackSheet() {
+      closeItemMenu();
+      document.getElementById('feedback-title').textContent = 'Góp ý: ' + selectedCardTitle;
+      document.getElementById('feedback-sheet').hidden = false;
+    }
+
+    function closeFeedbackSheet() {
+      document.getElementById('feedback-sheet').hidden = true;
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      document.getElementById('feedback-input').value = '';
+      closeFeedbackSheet();
+      showToast('Đã gửi góp ý cho "' + selectedCardTitle + '".');
+    }
+
+    function openDayMapModal() {
+      document.getElementById('day-map-modal').hidden = false;
+    }
+
+    function closeDayMapModal() {
+      document.getElementById('day-map-modal').hidden = true;
+    }
+
+    function appendActivityCard(time, name, place, cost) {
+      const list = document.getElementById('day-1-list');
+      const id = 'act-card-' + Date.now();
+      const article = document.createElement('article');
+      article.id = id;
+      article.className = 'activity-card bg-surface rounded-xl border border-outline-variant p-lg flex gap-md items-start';
+      const timeMarkup = time
+        ? `<span class="font-headline text-title-md text-primary tabular-nums">${time}</span><p class="font-body text-body-sm text-on-surface-variant tabular-nums">1 giờ</p>`
+        : `<span class="px-sm py-1 rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-on-surface-variant inline-block">Chưa đặt giờ</span>`;
+      article.innerHTML = `
+        <div class="w-[56px] shrink-0 pt-xs">${timeMarkup}</div>
+        <div class="flex-1 min-w-0 flex flex-col gap-xs">
+          <div class="flex items-start justify-between gap-sm">
+            <h3 class="font-title text-title-md text-on-surface">${name}</h3>
+            <button type="button" onclick="openItemMenu('${id}', '${name}')" aria-label="Tùy chọn hoạt động" class="w-8 h-8 rounded-full hover:bg-surface-secondary flex items-center justify-center text-on-surface-variant shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_vert</span>
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+            ${place || 'Đà Lạt'}
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Dự trù: ${cost || '0 ₫/người'}</p>
+        </div>
+      `;
+      list.appendChild(article);
+    }
+
+    function saveActivity(e) {
+      e.preventDefault();
+      const name = document.getElementById('act-name').value.trim();
+      if (!name) return;
+      const place = document.getElementById('act-place').value.trim();
+      const unscheduled = document.getElementById('act-unscheduled').checked;
+      const time = unscheduled ? '' : (document.getElementById('act-time').value.trim() || '10:30');
+      const cost = document.getElementById('act-cost').value.trim() || '0';
+      appendActivityCard(time, name, place, cost + ' ₫/người');
+      closeAddActivitySheet();
+      showToast('Đã thêm hoạt động "' + name + '".');
+    }
+
+    function promoteSuggestion(id, time, name, place, cost) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+      appendActivityCard(time, name, place, cost);
+      showToast('Đã chuyển gợi ý vào lịch trình.');
+    }
+
+    function applySampleItinerary() {
+      showToast('Đã áp dụng lịch trình mẫu Đà Lạt 3 ngày (do TravelGo biên soạn).');
+    }
+
+    const tripRoles = ['Chủ chuyến', 'Biên tập viên', 'Thành viên'];
+    let tripRoleIdx = 0;
+
+    function cycleTripRole() {
+      tripRoleIdx = (tripRoleIdx + 1) % tripRoles.length;
+      const role = tripRoles[tripRoleIdx];
+      document.getElementById('trip-role-btn').textContent = role;
+      const canEdit = role !== 'Thành viên';
+      document.getElementById('itinerary-edit-bar').hidden = !canEdit;
+      document.querySelectorAll('.edit-only-action').forEach(el => { el.hidden = !canEdit; });
+      showToast(canEdit
+        ? 'Đang xem với quyền ' + role + ' (được thêm/sửa/xóa lịch).'
+        : 'Đang xem với quyền Thành viên (chỉ xem lịch và góp ý).');
+    }
+
+    function editSelectedItem() {
+      closeItemMenu();
+      document.getElementById('act-name').value = selectedCardTitle;
+      openAddActivitySheet();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('itinerary-toast');
+      document.getElementById('itinerary-toast-text').textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

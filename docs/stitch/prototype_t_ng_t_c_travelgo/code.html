@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype Tương Tác — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-background font-body antialiased p-md flex flex-col items-center gap-md">
+
+  <!-- Prototype Control Bar -->
+  <div class="w-[390px] bg-surface rounded-xl border border-outline-variant p-sm flex items-center justify-between gap-xs">
+    <div class="flex items-center gap-xs">
+      <button type="button" onclick="goBack()" aria-label="Quay lại" class="w-9 h-9 rounded-lg bg-surface-secondary border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-accent">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </button>
+      <button type="button" onclick="loadScreen(&#39;../screens/tong-quan/TongQuan.html&#39;)" aria-label="Về Tổng quan" class="w-9 h-9 rounded-lg bg-surface-secondary border border-outline-variant flex items-center justify-center text-primary hover:bg-surface-accent">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+      </button>
+    </div>
+
+    <select id="screen-jump" aria-label="Chọn màn hình" onchange="loadScreen(this.value)" class="flex-1 min-w-0 h-9 rounded-lg border border-outline-variant bg-surface-secondary px-sm font-label text-label-sm text-on-surface focus:border-primary focus:outline-none">
+      <option value="../screens/dang-nhap/DangNhap.html">1. Đăng nhập (Bắt đầu)</option>
+      <option value="../screens/dang-ky/DangKy.html">2. Đăng ký tài khoản</option>
+      <option value="../screens/tong-quan/TongQuan.html" selected>3. Tổng quan (Trang chủ)</option>
+      <option value="../screens/danh-sach-chuyen-di/DanhSachChuyenDi.html">4. Danh sách chuyến đi</option>
+      <option value="../screens/tao-chuyen-di/TaoChuyenDi.html">5. Tạo chuyến đi</option>
+      <option value="../screens/lich-trinh/LichTrinh.html">6. Lịch trình chuyến đi</option>
+      <option value="../screens/thanh-vien/ThanhVien.html">7. Thành viên &amp; Lời mời</option>
+      <option value="../screens/binh-chon/BinhChon.html">8. Đề xuất &amp; Bình chọn</option>
+      <option value="../screens/nhat-ky-vi-tri/NhatKyViTri.html">9. Nhật ký &amp; Vị trí</option>
+      <option value="../screens/ngoai-tuyen/NgoaiTuyen.html">10. Lưu lịch ngoại tuyến 24h</option>
+      <option value="../screens/thong-bao/ThongBao.html">11. Thông báo</option>
+      <option value="../screens/chi-phi/ChiPhi.html">12. Chi phí &amp; Quyết toán</option>
+      <option value="../screens/them-khoan-chi/ThemKhoanChi.html">13. Thêm khoản chi</option>
+      <option value="../screens/du-tru-ngan-sach/DuTruNganSach.html">14. Dự trù ngân sách</option>
+      <option value="../screens/quy-nhom/QuyNhom.html">15. Quỹ nhóm</option>
+      <option value="../screens/quyet-toan-vietqr/QuyetToanVietQR.html">16. Quyết toán VietQR</option>
+      <option value="../screens/sepay-sandbox/SepaySandbox.html">17. SePay Sandbox (Thử nghiệm)</option>
+      <option value="../screens/lich-su-quyet-toan/LichSuQuyetToan.html">18. Lịch sử biên nhận</option>
+      <option value="../screens/hanh-ly/HanhLy.html">19. Hành lý</option>
+      <option value="../screens/dia-diem/DiaDiem.html">20. Địa điểm</option>
+      <option value="../screens/chi-tiet-dia-diem/ChiTietDiaDiem.html">21. Chi tiết địa điểm</option>
+      <option value="../screens/yeu-thich/YeuThich.html">22. Yêu thích</option>
+      <option value="../screens/tai-khoan/TaiKhoan.html">23. Tài khoản</option>
+    </select>
+
+    <button type="button" onclick="loadScreen(&#39;../screens/dang-nhap/DangNhap.html&#39;)" title="Chạy lại từ Đăng nhập" class="h-9 px-sm rounded-lg bg-primary text-on-primary font-label text-label-sm shrink-0">
+      Từ đầu
+    </button>
+  </div>
+
+  <!-- Interactive Mobile Frame (390 x 844) -->
+  <div class="w-[390px] h-[844px] rounded-[28px] border-4 border-on-surface bg-background overflow-hidden">
+    <iframe id="proto-frame" title="TravelGo Interactive Prototype" src="../screens/tong-quan/TongQuan.html" class="w-full h-full border-0"></iframe>
+  </div>
+
+  <script>
+    const frame = document.getElementById('proto-frame');
+    const select = document.getElementById('screen-jump');
+
+    function loadScreen(path) {
+      frame.src = path;
+      select.value = path;
+    }
+
+    function goBack() {
+      try {
+        frame.contentWindow.history.back();
+      } catch (e) {}
+    }
+
+    frame.addEventListener('load', () => {
+      try {
+        const href = frame.contentWindow.location.pathname;
+        for (const opt of select.options) {
+          const file = opt.value.split('/').pop();
+          if (href.endsWith(file)) {
+            select.value = opt.value;
+            break;
+          }
+        }
+      } catch (e) {}
+    });
+  </script>
+
+
+</body></html>

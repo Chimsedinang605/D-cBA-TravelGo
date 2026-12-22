@@ -8,6 +8,26 @@ Xem [mục lục tài liệu BA](docs/ba/README_BA.md) để đọc PRD, yêu c�
 
 Các file `index.html`, `script.js`, `style.css` là prototype giao diện đi kèm.
 
+## Thiết kế giao diện Stitch
+
+Bản export tại [`docs/stitch`](docs/stitch) gồm **25 file HTML** (23 màn hình mobile, một trang prototype tổng và một màn Admin Web), ảnh đi kèm và tài liệu hệ thống thiết kế.
+
+| Nội dung | Liên kết |
+|---|---|
+| Hệ thống thiết kế: màu sắc, kiểu chữ, thành phần giao diện | [TravelGo Design System](docs/stitch/travelgo_design_system.md) |
+| Tổng quan | [Màn hình Tổng quan](docs/stitch/t_ng_quan/code.html) |
+| Đăng nhập / Đăng ký | [Đăng nhập OTP](docs/stitch/ng_nh_p_s_t_otp/code.html) · [Đăng ký](docs/stitch/ng_k_t_i_kho_n/code.html) |
+| Chuyến đi và lịch trình | [Danh sách chuyến](docs/stitch/danh_s_ch_chuy_n_i/code.html) · [Tạo chuyến](docs/stitch/t_o_chuy_n_i/code.html) · [Lịch trình](docs/stitch/chi_ti_t_chuy_n_i_l_ch_tr_nh/code.html) |
+| Cộng tác nhóm | [Thành viên và lời mời](docs/stitch/th_nh_vi_n_l_i_m_i/code.html) · [Bình chọn](docs/stitch/xu_t_b_nh_ch_n/code.html) |
+| Chi phí và quỹ | [Chi phí](docs/stitch/chi_ti_t_chuy_n_i_chi_ph/code.html) · [Quỹ nhóm](docs/stitch/qu_nh_m/code.html) · [Quyết toán VietQR](docs/stitch/quy_t_to_n_vietqr/code.html) |
+| Khám phá | [Địa điểm](docs/stitch/a_i_m/code.html) · [Chi tiết địa điểm](docs/stitch/chi_ti_t_a_i_m/code.html) · [Yêu thích](docs/stitch/y_u_th_ch/code.html) |
+| Quản trị | [Admin Web Desktop](docs/stitch/travelgo_admin_web_desktop/code.html) |
+| Khung trình diễn | [Prototype tổng](docs/stitch/prototype_t_ng_t_c_travelgo/code.html) |
+
+**Cách xem:** tải repo về, mở file `code.html` của từng màn hình bằng trình duyệt. Trên GitHub, các liên kết HTML hiển thị mã nguồn. Cần kết nối Internet để tải Tailwind CSS, Google Fonts và biểu tượng từ CDN.
+
+**Trạng thái bản export:** trang prototype tổng đang tham chiếu các đường dẫn `../screens/...` chưa có trong repo, nên khung chuyển màn chưa chạy được với cấu trúc hiện tại. Các màn HTML được lưu để tham khảo thiết kế; chưa xác nhận toàn bộ tương tác hoặc tích hợp backend.
+
 ## Tài liệu kiểm thử
 
 Bộ kiểm thử trong [`docs/Testing`](docs/Testing) gồm:

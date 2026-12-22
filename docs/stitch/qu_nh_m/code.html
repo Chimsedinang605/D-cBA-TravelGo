@@ -1,0 +1,572 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quỹ nhóm — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline-variant px-page-x pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-md">
+          <a href="../chi-phi/ChiPhi.html" aria-label="Quay lại Chi phí" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Quỹ nhóm</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">Đà Lạt cùng hội bạn • 4 người</p>
+          </div>
+        </div>
+        <button type="button" id="role-btn" onclick="toggleRole()" class="min-h-[40px] px-md py-xs rounded-full bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">
+          Chủ chuyến
+        </button>
+      </div>
+
+      <!-- Demo State Switcher (Chưa mở / Đang mở / Góp một phần / Đã đóng) -->
+      <div class="flex items-center gap-xs overflow-x-auto pb-xs" role="group" aria-label="Xem trạng thái quỹ">
+        <button type="button" onclick="setFundState(&#39;open-full&#39;, this)" class="state-chip min-h-[36px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">Đang mở (Đủ)</button>
+        <button type="button" onclick="setFundState(&#39;open-partial&#39;, this)" class="state-chip min-h-[36px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm shrink-0">Góp một phần</button>
+        <button type="button" onclick="setFundState(&#39;unopened&#39;, this)" class="state-chip min-h-[36px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm shrink-0">Chưa mở</button>
+        <button type="button" onclick="setFundState(&#39;closed&#39;, this)" class="state-chip min-h-[36px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm shrink-0">Đã đóng</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+
+      <!-- Unopened State -->
+      <section id="fund-unopened" hidden class="bg-surface rounded-xl border border-outline-variant p-xl flex flex-col items-center text-center gap-md">
+        <div class="w-14 h-14 rounded-full bg-surface-secondary text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <span class="px-md py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Chưa mở quỹ</span>
+        <h2 class="font-headline text-headline-md text-on-surface">Chưa mở quỹ chung cho chuyến đi</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Quỹ nhóm giúp thu tiền chung trước chuyến đi, tách biệt hoàn toàn với các khoản cá nhân ứng trước trong sổ chi.
+        </p>
+        <button type="button" onclick="openSheet(&#39;sheet-setup&#39;)" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+          Mở quỹ nhóm
+        </button>
+      </section>
+
+      <!-- Active / Closed Fund View -->
+      <div id="fund-active-wrap" class="flex flex-col gap-lg">
+
+        <!-- Fund Overview Card -->
+        <section class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <div>
+              <span id="fund-status-badge" class="inline-flex px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Đang mở quỹ</span>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums mt-xs">Mức góp: <strong id="per-member-target" class="text-on-surface">500.000 ₫/người</strong></p>
+            </div>
+            <button id="edit-target-btn" type="button" onclick="openSheet(&#39;sheet-setup&#39;)" class="min-h-[40px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">
+              Đổi mức góp
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-sm bg-surface-secondary rounded-lg p-md border border-outline-variant">
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant">Mục tiêu quỹ</p>
+              <p class="font-headline text-title-md text-on-surface tabular-nums">2.000.000 ₫</p>
+            </div>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant">Đã góp xác nhận</p>
+              <p id="confirmed-total" class="font-headline text-title-md text-primary tabular-nums">2.000.000 ₫</p>
+            </div>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant">Đã chi từ quỹ</p>
+              <p id="spent-total" class="font-headline text-title-md text-on-surface tabular-nums">1.600.000 ₫</p>
+            </div>
+            <div>
+              <p class="font-body text-body-sm text-on-surface-variant">Số dư đã xác nhận</p>
+              <p id="balance-total" class="font-headline text-title-md text-primary tabular-nums">400.000 ₫</p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="text-on-surface-variant">Khoản đang chờ xác nhận:</span>
+            <span id="pending-count-badge" class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">1 khoản chờ</span>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant bg-surface-secondary px-md py-sm rounded-md">
+            Khoản chi từ quỹ được tách riêng khỏi khoản cá nhân ứng trước trong sổ chi để không cộng hai lần.
+          </p>
+        </section>
+
+        <!-- Action Buttons Row (hidden when closed) -->
+        <section id="fund-actions-grid" class="grid grid-cols-2 gap-sm">
+          <button type="button" onclick="openSheet(&#39;sheet-contribute&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-dark">
+            Báo đã góp
+          </button>
+          <a href="../sepay-sandbox/SepaySandbox.html?purpose=fund&amp;amount=500000" class="min-h-[44px] px-md py-sm rounded-md bg-surface-secondary border border-outline-variant text-primary font-label text-label-md flex items-center justify-center hover:bg-surface-accent">
+            Góp qua SePay Sandbox
+          </a>
+          <button id="spend-fund-btn" type="button" onclick="openSheet(&#39;sheet-spend&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-surface border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-secondary">
+            Chi từ quỹ
+          </button>
+          <button id="close-fund-btn" type="button" onclick="openSheet(&#39;sheet-close-preview&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-surface border border-outline-variant text-error font-label text-label-md hover:bg-error-container/30">
+            Đóng quỹ
+          </button>
+        </section>
+
+        <!-- Closed Fund Result Banner -->
+        <section id="closed-banner" hidden class="bg-mint/40 rounded-xl border border-primary/30 p-lg flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">lock</span>
+            <h2 class="font-title text-title-md text-on-mint">Quỹ nhóm đã đóng</h2>
+          </div>
+          <p class="font-body text-body-md text-on-mint tabular-nums">
+            Số dư còn lại <strong>400.000 ₫</strong> được chia đều cho 4 thành viên: mỗi người nhận lại <strong>100.000 ₫</strong>. Các thao tác ghi mới đã khóa.
+          </p>
+        </section>
+
+        <!-- Pending Confirmations (Owner vs Member view) -->
+        <section id="pending-section" class="flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Khoản góp chờ xác nhận</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Chưa cộng vào số dư</span>
+          </div>
+
+          <article id="pending-item-1" class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface">An báo đã góp</h3>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">01/05/2027 • 08:40 • Mã: ACB-883920</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-xs">Bằng chứng: Ảnh chuyển khoản nội bộ</p>
+              </div>
+              <span class="font-headline text-title-md text-primary tabular-nums shrink-0">200.000 ₫</span>
+            </div>
+            <div id="owner-confirm-wrap" class="flex gap-sm">
+              <button type="button" onclick="confirmPending(&#39;pending-item-1&#39;)" class="flex-1 min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-dark">
+                Xác nhận đã nhận
+              </button>
+            </div>
+            <p id="member-pending-note" hidden class="font-body text-body-sm text-warning bg-warning-container/40 px-md py-sm rounded-md">
+              Đang chờ Chủ chuyến (Minh) xác nhận khoản góp của bạn.
+            </p>
+          </article>
+        </section>
+
+        <!-- Member Contribution List -->
+        <section class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Đóng góp theo thành viên</h2>
+          <div id="member-contrib-list" class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Minh (Chủ chuyến)</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Đã góp: 500.000 / 500.000 ₫</p>
+              </div>
+              <span class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Đã đủ</span>
+            </div>
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Lan</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Đã góp: 500.000 / 500.000 ₫</p>
+              </div>
+              <span class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Đã đủ</span>
+            </div>
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Huy</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">Đã góp: 500.000 / 500.000 ₫</p>
+              </div>
+              <span class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Đã đủ</span>
+            </div>
+            <div id="an-contrib-row" class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <p class="font-title text-title-md text-on-surface">An</p>
+                <p id="an-contrib-amount" class="font-body text-body-sm text-on-surface-variant tabular-nums">Đã góp: 500.000 / 500.000 ₫</p>
+              </div>
+              <span id="an-contrib-badge" class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Đã đủ</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fund Spending History -->
+        <section class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Lịch sử chi từ quỹ</h2>
+          <div id="fund-history-list" class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <p class="font-title text-title-md text-on-surface">Thuê xe máy 2 ngày cho 4 người</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027 • Chi từ quỹ chung</p>
+              </div>
+              <span class="font-headline text-title-md text-on-surface tabular-nums shrink-0">-1.600.000 ₫</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Sheet 1: Mở quỹ / Đổi mức góp -->
+    <div id="sheet-setup" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Thiết lập mức góp quỹ</h2>
+          <button type="button" onclick="closeSheet(&#39;sheet-setup&#39;)" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface">Mức góp mỗi người (₫)</span>
+          <input id="setup-amount" type="number" value="500000" step="50000" oninput="updateSetupPreview()" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-headline text-title-md text-primary tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+        <div class="bg-surface-secondary rounded-lg p-md border border-outline-variant flex justify-between items-center">
+          <span class="font-body text-body-md text-on-surface-variant">Tổng mục tiêu (4 người)</span>
+          <span id="setup-total-preview" class="font-headline text-title-md text-on-surface tabular-nums">2.000.000 ₫</span>
+        </div>
+        <button type="button" onclick="confirmSetup()" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+          Xác nhận mở / lưu mức góp
+        </button>
+      </div>
+    </div>
+
+    <!-- Sheet 2: Báo đã góp -->
+    <div id="sheet-contribute" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Báo đã góp quỹ</h2>
+          <button type="button" onclick="closeSheet(&#39;sheet-contribute&#39;)" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="submitContribution(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Thành viên</span>
+            <select id="contrib-member" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="An">An</option>
+              <option value="Huy">Huy</option>
+              <option value="Lan">Lan</option>
+              <option value="Minh">Minh</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Số tiền đã góp (₫) — Có thể góp nhiều lần</span>
+            <input id="contrib-amount" type="number" value="300000" step="50000" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-headline text-title-md text-primary tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Mã tham chiếu hoặc ghi chú bằng chứng</span>
+            <input id="contrib-ref" type="text" value="CK-992104" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-mono text-mono-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+            Gửi báo đã góp (Chờ xác nhận)
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sheet 3: Chi từ quỹ -->
+    <div id="sheet-spend" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Ghi khoản chi từ quỹ</h2>
+          <button type="button" onclick="closeSheet(&#39;sheet-spend&#39;)" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="submitFundSpend(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Nội dung chi</span>
+            <input id="spend-title" type="text" required placeholder="Ví dụ: Vé tham quan vườn hoa" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Số tiền (₫)</span>
+              <input id="spend-amount" type="number" value="200000" step="10000" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Ngày chi</span>
+              <input id="spend-date" type="text" value="01/05/2027" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Ghi chú</span>
+            <input type="text" placeholder="Ghi chú thêm nếu có" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+            Lưu khoản chi quỹ
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sheet 4: Đóng quỹ (Xem trước quyết toán) -->
+    <div id="sheet-close-preview" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Xem trước đóng quỹ</h2>
+          <button type="button" onclick="closeSheet(&#39;sheet-close-preview&#39;)" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="bg-surface-secondary rounded-lg p-lg border border-outline-variant flex flex-col gap-sm">
+          <div class="flex justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Tổng góp đã xác nhận</span>
+            <span class="font-label text-label-md text-on-surface tabular-nums">2.000.000 ₫</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-body text-body-sm text-on-surface-variant">Tổng đã chi từ quỹ</span>
+            <span class="font-label text-label-md text-on-surface tabular-nums">1.600.000 ₫</span>
+          </div>
+          <div class="flex justify-between pt-sm border-t border-outline-variant">
+            <span class="font-title text-title-md text-on-surface">Số dư còn lại</span>
+            <span class="font-headline text-title-md text-primary tabular-nums">400.000 ₫</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant mt-xs">
+            Quy tắc phân bổ: Chia đều số dư cho 4 thành viên đã góp đủ (100.000 ₫/người).
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-sm text-body-sm">
+          <div class="p-sm rounded-md bg-surface border border-outline-variant flex justify-between"><span>Minh</span><strong class="text-primary tabular-nums">+100.000 ₫</strong></div>
+          <div class="p-sm rounded-md bg-surface border border-outline-variant flex justify-between"><span>Lan</span><strong class="text-primary tabular-nums">+100.000 ₫</strong></div>
+          <div class="p-sm rounded-md bg-surface border border-outline-variant flex justify-between"><span>Huy</span><strong class="text-primary tabular-nums">+100.000 ₫</strong></div>
+          <div class="p-sm rounded-md bg-surface border border-outline-variant flex justify-between"><span>An</span><strong class="text-primary tabular-nums">+100.000 ₫</strong></div>
+        </div>
+        <button type="button" onclick="confirmCloseFund()" class="w-full min-h-[48px] rounded-md bg-error text-on-error font-label text-label-lg">
+          Xác nhận đóng quỹ
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="fund-toast" hidden class="fixed bottom-[24px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-50">
+      <span id="fund-toast-text" class="font-body text-body-md">Đã cập nhật quỹ.</span>
+      <button type="button" onclick="document.getElementById(&#39;fund-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    let isOwner = true;
+    let spentAmount = 1600000;
+    let confirmedAmount = 2000000;
+
+    function formatVND(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫';
+    }
+
+    function toggleRole() {
+      isOwner = !isOwner;
+      document.getElementById('role-btn').textContent = isOwner ? 'Chủ chuyến' : 'Thành viên';
+      document.getElementById('owner-confirm-wrap').hidden = !isOwner;
+      document.getElementById('member-pending-note').hidden = isOwner;
+      document.getElementById('edit-target-btn').hidden = !isOwner;
+      document.getElementById('close-fund-btn').hidden = !isOwner;
+    }
+
+    function setFundState(state, btn) {
+      document.querySelectorAll('.state-chip').forEach(c => {
+        c.className = 'state-chip min-h-[36px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-sm shrink-0';
+      });
+      if (btn) {
+        btn.className = 'state-chip min-h-[36px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0';
+      }
+
+      document.getElementById('fund-unopened').hidden = state !== 'unopened';
+      document.getElementById('fund-active-wrap').hidden = state === 'unopened';
+      document.getElementById('closed-banner').hidden = state !== 'closed';
+      document.getElementById('fund-actions-grid').hidden = state === 'closed';
+
+      const badge = document.getElementById('fund-status-badge');
+      const anAmt = document.getElementById('an-contrib-amount');
+      const anBadge = document.getElementById('an-contrib-badge');
+
+      if (state === 'closed') {
+        badge.textContent = 'Đã đóng quỹ';
+        badge.className = 'inline-flex px-md py-xs rounded-full bg-surface-secondary text-on-surface font-label text-label-sm';
+        confirmedAmount = 2000000;
+        anAmt.textContent = 'Đã góp: 500.000 / 500.000 ₫';
+        anBadge.textContent = 'Đã đủ';
+        anBadge.className = 'px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm';
+      } else if (state === 'open-partial') {
+        badge.textContent = 'Đang mở quỹ';
+        badge.className = 'inline-flex px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm';
+        confirmedAmount = 1800000;
+        anAmt.textContent = 'Đã góp: 300.000 / 500.000 ₫';
+        anBadge.textContent = 'Góp một phần';
+        anBadge.className = 'px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+      } else if (state === 'open-full') {
+        badge.textContent = 'Đang mở quỹ';
+        badge.className = 'inline-flex px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm';
+        confirmedAmount = 2000000;
+        anAmt.textContent = 'Đã góp: 500.000 / 500.000 ₫';
+        anBadge.textContent = 'Đã đủ';
+        anBadge.className = 'px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm';
+      }
+
+      document.getElementById('confirmed-total').textContent = formatVND(confirmedAmount);
+      document.getElementById('spent-total').textContent = formatVND(spentAmount);
+      document.getElementById('balance-total').textContent = formatVND(confirmedAmount - spentAmount);
+    }
+
+    function openSheet(id) { document.getElementById(id).hidden = false; }
+    function closeSheet(id) { document.getElementById(id).hidden = true; }
+
+    function updateSetupPreview() {
+      const val = parseInt(document.getElementById('setup-amount').value, 10) || 0;
+      document.getElementById('setup-total-preview').textContent = formatVND(val * 4);
+    }
+
+    function confirmSetup() {
+      const val = parseInt(document.getElementById('setup-amount').value, 10) || 500000;
+      document.getElementById('per-member-target').textContent = formatVND(val) + '/người';
+      closeSheet('sheet-setup');
+      setFundState('open-full');
+      showToast('Đã lưu mức góp quỹ ' + formatVND(val) + '/người.');
+    }
+
+    function confirmPending(id) {
+      document.getElementById(id).remove();
+      document.getElementById('pending-count-badge').textContent = '0 khoản chờ';
+      document.getElementById('pending-count-badge').className = 'px-sm py-xs rounded-full bg-mint text-on-mint font-label text-label-sm';
+      setFundState('open-full');
+      showToast('Đã xác nhận khoản góp và cập nhật số dư.');
+    }
+
+    function submitContribution(e) {
+      e.preventDefault();
+      closeSheet('sheet-contribute');
+      showToast('Đã gửi báo góp ở trạng thái Chờ xác nhận.');
+    }
+
+    function submitFundSpend(e) {
+      e.preventDefault();
+      const title = document.getElementById('spend-title').value.trim();
+      const amt = parseInt(document.getElementById('spend-amount').value, 10) || 0;
+      const date = document.getElementById('spend-date').value.trim();
+      if (!title || amt <= 0) return;
+      spentAmount += amt;
+      document.getElementById('spent-total').textContent = formatVND(spentAmount);
+      document.getElementById('balance-total').textContent = formatVND(confirmedAmount - spentAmount);
+      const row = document.createElement('div');
+      row.className = 'p-lg flex items-center justify-between gap-md';
+      row.innerHTML = `<div><p class="font-title text-title-md text-on-surface">${title}</p><p class="font-body text-body-sm text-on-surface-variant tabular-nums">${date} • Chi từ quỹ chung</p></div><span class="font-headline text-title-md text-on-surface tabular-nums shrink-0">-${formatVND(amt)}</span>`;
+      document.getElementById('fund-history-list').prepend(row);
+      closeSheet('sheet-spend');
+      showToast('Đã ghi khoản chi từ quỹ.');
+    }
+
+    function confirmCloseFund() {
+      closeSheet('sheet-close-preview');
+      setFundState('closed');
+      showToast('Đã đóng quỹ nhóm.');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('fund-toast');
+      document.getElementById('fund-toast-text').textContent = msg;
+      t.hidden = false;
+      setTimeout(() => { t.hidden = true; }, 3000);
+    }
+  </script>
+
+
+</body></html>

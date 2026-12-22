@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tổng quan — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-x pt-xl pb-lg flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <div class="w-[44px] h-[44px] rounded-full bg-mint text-on-mint flex items-center justify-center font-headline text-title-md shrink-0">
+          M
+        </div>
+        <div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Chào buổi sáng,</p>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Minh</h1>
+        </div>
+      </div>
+      <a href="../tao-chuyen-di/TaoChuyenDi.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-md bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Tạo chuyến đi</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x pb-[104px] flex flex-col gap-section">
+
+      <!-- Upcoming Trip Priority Section -->
+      <section aria-labelledby="upcoming-heading" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 id="upcoming-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Chuyến đi sắp tới</h2>
+          <span class="inline-flex items-center px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm" data-design-text-token="label-sm">Sắp khởi hành</span>
+        </div>
+
+        <a href="../lich-trinh/LichTrinh.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-surface text-on-surface rounded-xl border border-outline-variant overflow-hidden hover:bg-surface-secondary transition-colors duration-state-change">
+          <div class="relative h-[168px] w-full bg-surface-secondary">
+            <img src="images/image_1.png" alt="Đồi thông và hồ Xuân Hương tại Đà Lạt vào buổi sáng sớm" class="w-full h-full object-cover">
+          </div>
+          <div class="p-lg flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Đà Lạt cùng hội bạn</h3>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums mt-xs" data-design-text-token="body-md">30/04/2027 • 3 ngày</p>
+              </div>
+              <span class="material-symbols-outlined text-on-surface-variant mt-xs" aria-hidden="true">chevron_right</span>
+            </div>
+
+            <!-- Quick trip status row -->
+            <div class="grid grid-cols-2 gap-sm pt-sm border-t border-outline-variant">
+              <div class="flex items-center gap-sm">
+                <div class="flex -space-x-2">
+                  <span class="w-[28px] h-[28px] rounded-full bg-primary text-on-primary border-2 border-surface flex items-center justify-center font-label text-label-sm">M</span>
+                  <span class="w-[28px] h-[28px] rounded-full bg-surface-accent text-on-surface-accent border-2 border-surface flex items-center justify-center font-label text-label-sm">L</span>
+                  <span class="w-[28px] h-[28px] rounded-full bg-mint text-on-mint border-2 border-surface flex items-center justify-center font-label text-label-sm">H</span>
+                  <span class="w-[28px] h-[28px] rounded-full bg-surface-secondary text-on-surface-secondary border-2 border-surface flex items-center justify-center font-label text-label-sm">A</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">4 thành viên</span>
+              </div>
+              <div class="text-right">
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Đã chi</p>
+                <p class="font-title text-title-md text-primary tabular-nums" data-design-text-token="title-md">3.200.000 ₫</p>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Quick actions for active trip -->
+        <div class="grid grid-cols-3 gap-sm">
+          <a href="../lich-trinh/LichTrinh.html" class="min-h-[44px] px-sm py-sm rounded-lg bg-surface border border-outline-variant flex items-center justify-center gap-xs text-on-surface hover:bg-surface-secondary transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Lịch trình</span>
+          </a>
+          <a href="../chi-phi/ChiPhi.html" class="min-h-[44px] px-sm py-sm rounded-lg bg-surface border border-outline-variant flex items-center justify-center gap-xs text-on-surface hover:bg-surface-secondary transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">payments</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Chi phí</span>
+          </a>
+          <a href="../thanh-vien/ThanhVien.html" class="min-h-[44px] px-sm py-sm rounded-lg bg-surface border border-outline-variant flex items-center justify-center gap-xs text-on-surface hover:bg-surface-secondary transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">group</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Thành viên</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section aria-labelledby="activity-heading" class="flex flex-col gap-md">
+        <h2 id="activity-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Hoạt động gần nhất</h2>
+        <div class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+          <a href="../chi-phi/ChiPhi.html" class="flex items-center justify-between gap-md p-lg min-h-[44px] hover:bg-surface-secondary transition-colors">
+            <div class="flex items-center gap-md">
+              <div class="w-[40px] h-[40px] rounded-full bg-surface-secondary text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+              </div>
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lan thêm khoản Ăn tối Lẩu Gà Lá É</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">30/04/2027 • Chia đều 4 người</p>
+              </div>
+            </div>
+            <span class="font-label text-label-lg text-primary tabular-nums shrink-0" data-design-text-token="label-lg">800.000 ₫</span>
+          </a>
+          <a href="../thanh-vien/ThanhVien.html" class="flex items-center justify-between gap-md p-lg min-h-[44px] hover:bg-surface-secondary transition-colors">
+            <div class="flex items-center gap-md">
+              <div class="w-[40px] h-[40px] rounded-full bg-mint text-on-mint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+              </div>
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">An được mời vào nhóm chuyến đi</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Đang chờ vào ứng dụng</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Curated Domestic Destinations & Sample Itineraries -->
+      <section aria-labelledby="curated-heading" class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 id="curated-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Gợi ý điểm đến trong nước</h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Biên soạn sẵn</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl border border-outline-variant overflow-hidden flex flex-col">
+            <img src="images/image_2.png" alt="Bờ biển xanh tại Nha Trang" class="w-full h-[132px] object-cover">
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nha Trang 3 ngày 2 đêm</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lịch trình mẫu • Biển đảo &amp; ẩm thực</p>
+              </div>
+              <a href="../tao-chuyen-di/TaoChuyenDi.html?dest=Nha%20Trang&amp;days=3" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded-md bg-surface-secondary text-primary font-label text-label-md hover:bg-surface-accent transition-colors shrink-0">
+                <span data-design-text-token="label-md">Dùng mẫu</span>
+              </a>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface rounded-xl border border-outline-variant overflow-hidden flex flex-col">
+            <img src="images/image_3.png" alt="Sông Hương yên bình tại Huế" class="w-full h-[132px] object-cover">
+            <div class="p-lg flex items-center justify-between gap-md">
+              <div>
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Huế nhẹ nhàng 3 ngày</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lịch trình mẫu • Di sản &amp; cà phê</p>
+              </div>
+              <a href="../tao-chuyen-di/TaoChuyenDi.html?dest=Hu%E1%BA%BF&amp;days=3" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded-md bg-surface-secondary text-primary font-label text-label-md hover:bg-surface-accent transition-colors shrink-0">
+                <span data-design-text-token="label-md">Dùng mẫu</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (5 items exact) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-variant px-xs pt-sm pb-md z-30">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../tong-quan/TongQuan.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tổng quan</span>
+          </a>
+        </li>
+        <li>
+          <a href="../danh-sach-chuyen-di/DanhSachChuyenDi.html" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">luggage</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Chuyến đi</span>
+          </a>
+        </li>
+        <li>
+          <a href="../dia-diem/DiaDiem.html" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">explore</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Địa điểm</span>
+          </a>
+        </li>
+        <li>
+          <a href="../yeu-thich/YeuThich.html" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Yêu thích</span>
+          </a>
+        </li>
+        <li>
+          <a href="../tai-khoan/TaiKhoan.html" class="min-h-[48px] flex flex-col items-center justify-center gap-xs text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tài khoản</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Toast for upcoming secondary tabs -->
+    <div id="tab-toast" hidden class="fixed bottom-[88px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-40">
+      <span id="tab-toast-text" class="font-body text-body-md">Màn này sẽ mở rộng ở bước tiếp theo.</span>
+      <button type="button" onclick="document.getElementById(&#39;tab-toast&#39;).hidden = true" class="font-label text-label-md text-mint min-h-[36px] px-sm">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    function showTabNotice(name) {
+      const toast = document.getElementById('tab-toast');
+      document.getElementById('tab-toast-text').textContent = 'Mục "' + name + '" sẽ được hoàn thiện sau luồng chính.';
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

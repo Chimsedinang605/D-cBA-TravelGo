@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dự trù ngân sách — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline-variant px-page-x py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <a href="../chi-phi/ChiPhi.html" aria-label="Quay lại Chi phí" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface">Dự trù ngân sách</h1>
+          <p class="font-body text-body-sm text-on-surface-variant">Đà Lạt cùng hội bạn • 4 người</p>
+        </div>
+      </div>
+      <button type="button" onclick="toggleOverBudget()" class="min-h-[40px] px-md py-xs rounded-full bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">
+        Thử vượt mức
+      </button>
+    </header>
+
+    <!-- Main Financial Comparison -->
+    <main class="flex-1 px-page-x py-xl flex flex-col gap-lg">
+
+      <!-- Holiday Reference Warning -->
+      <div class="bg-warning-container/60 rounded-xl border border-outline-variant p-lg flex items-start gap-md">
+        <span class="material-symbols-outlined text-warning text-[20px] mt-xs shrink-0" aria-hidden="true">calendar_clock</span>
+        <div>
+          <h2 class="font-title text-title-md text-on-warning-container">Lưu ý chi phí dịp lễ 30/04</h2>
+          <p class="font-body text-body-sm text-on-warning-container mt-xs text-pretty">
+            Thông tin tham khảo: Giá lưu trú và thuê xe tại Đà Lạt dịp lễ 30/04–01/05 thường cao hơn 20–30% so với ngày thường.
+          </p>
+        </div>
+      </div>
+
+      <!-- Budget vs Estimate vs Actual -->
+      <section class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-on-surface">Tổng hợp ngân sách &amp; dự trù</h2>
+
+        <div class="grid grid-cols-2 gap-sm bg-surface-secondary rounded-lg p-md border border-outline-variant">
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Ngân sách mỗi người</p>
+            <p class="font-headline text-title-md text-on-surface tabular-nums">2.000.000 ₫</p>
+          </div>
+          <div>
+            <p class="font-body text-body-sm text-on-surface-variant">Tổng ngân sách nhóm</p>
+            <p class="font-headline text-title-md text-on-surface tabular-nums">8.000.000 ₫</p>
+          </div>
+        </div>
+
+        <div class="divide-y divide-outline-variant">
+          <div class="py-md flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-on-surface">Tổng dự trù từ lịch trình</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Cộng các hoạt động chưa chốt chi</p>
+            </div>
+            <span id="est-total" class="font-headline text-title-md text-on-surface tabular-nums">1.940.000 ₫</span>
+          </div>
+
+          <div class="py-md flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-on-surface">Chi thực tế đã ghi</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Homestay + Ăn tối (tách biệt dự trù)</p>
+            </div>
+            <span class="font-headline text-title-md text-primary tabular-nums">3.200.000 ₫</span>
+          </div>
+
+          <div class="py-md flex items-center justify-between">
+            <div>
+              <p id="remain-label" class="font-title text-title-md text-on-surface">Còn lại so với ngân sách</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Tính theo chi thực tế 3.200.000 ₫</p>
+            </div>
+            <span id="remain-val" class="font-headline text-headline-md text-primary tabular-nums">4.800.000 ₫</span>
+          </div>
+        </div>
+
+        <!-- Over-budget Alert -->
+        <div id="over-budget-alert" hidden class="bg-error-container text-on-error-container rounded-lg p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">warning</span>
+          <span class="font-body text-body-sm">Nếu cộng thêm dự trù lịch trình cao điểm lễ, tổng chi dự kiến vượt ngân sách 540.000 ₫.</span>
+        </div>
+      </section>
+
+      <!-- Breakdown by Itinerary Activities -->
+      <section class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface">Chi tiết dự trù lịch trình</h2>
+          <a href="../lich-trinh/LichTrinh.html" class="font-label text-label-md text-primary">Sửa lịch</a>
+        </div>
+        <div class="divide-y divide-outline-variant text-body-md">
+          <div class="py-sm flex justify-between">
+            <span class="text-on-surface">Cà phê Túi Mơ To (4 người)</span>
+            <span class="tabular-nums text-on-surface-variant">240.000 ₫</span>
+          </div>
+          <div class="py-sm flex justify-between">
+            <span class="text-on-surface">Ăn tối Lẩu Gà Lá É (dự kiến)</span>
+            <span class="tabular-nums text-on-surface-variant">800.000 ₫</span>
+          </div>
+          <div class="py-sm flex justify-between">
+            <span class="text-on-surface">Săn mây Cầu Đất (thuê xe)</span>
+            <span class="tabular-nums text-on-surface-variant">400.000 ₫</span>
+          </div>
+          <div class="py-sm flex justify-between">
+            <span class="text-on-surface">Mua đặc sản &amp; ăn trưa ngày 3</span>
+            <span class="tabular-nums text-on-surface-variant">500.000 ₫</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let isOver = false;
+    function toggleOverBudget() {
+      isOver = !isOver;
+      document.getElementById('over-budget-alert').hidden = !isOver;
+      document.getElementById('est-total').textContent = isOver ? '5.340.000 ₫' : '1.940.000 ₫';
+      document.getElementById('remain-label').textContent = isOver ? 'Vượt ngân sách dự kiến' : 'Còn lại so với ngân sách';
+      document.getElementById('remain-val').textContent = isOver ? '-540.000 ₫' : '4.800.000 ₫';
+      document.getElementById('remain-val').className = isOver
+        ? 'font-headline text-headline-md text-error tabular-nums'
+        : 'font-headline text-headline-md text-primary tabular-nums';
+    }
+  </script>
+
+
+</body></html>

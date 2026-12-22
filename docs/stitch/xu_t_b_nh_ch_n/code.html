@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đề xuất &amp; Bình chọn — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-sm border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../lich-trinh/LichTrinh.html" aria-label="Quay lại Lịch trình" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Đề xuất &amp; Bình chọn</h1>
+          <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Đà Lạt cùng hội bạn • 4 thành viên</p>
+        </div>
+      </div>
+
+      <button type="button" id="vote-role-btn" onclick="toggleVoteRole()" class="min-h-[44px] px-md py-xs rounded-full bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary shrink-0">
+        Chủ chuyến
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+
+      <!-- Info Banner -->
+      <div class="bg-surface-secondary rounded-xl border border-outline-variant p-md flex items-center gap-md">
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">how_to_vote</span>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Cả nhóm cùng bỏ phiếu trước khi Chủ chuyến chốt vào lịch trình. Đề xuất chưa chốt không tính vào ngân sách.
+        </p>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Lọc đề xuất">
+        <button type="button" data-filter="all" onclick="filterProposals(&#39;all&#39;)" class="filter-chip min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">Tất cả (3)</button>
+        <button type="button" data-filter="pending" onclick="filterProposals(&#39;pending&#39;)" class="filter-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Chờ duyệt (2)</button>
+        <button type="button" data-filter="approved" onclick="filterProposals(&#39;approved&#39;)" class="filter-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Đã chốt (1)</button>
+      </div>
+
+      <!-- Proposals List -->
+      <section aria-label="Danh sách đề xuất" id="proposals-list" class="flex flex-col gap-md">
+
+        <!-- Proposal 1: Pending -->
+        <article data-status="pending" id="prop-1" class="proposal-card bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="min-w-0">
+              <div class="flex items-center gap-xs flex-wrap">
+                <span class="px-sm py-1 rounded-full bg-surface-accent text-on-surface-accent font-label text-label-sm">Chờ duyệt</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Ngày 1 (30/04) • 16:30</span>
+              </div>
+              <h2 class="font-title text-title-md text-on-surface mt-xs">Đạp vịt Hồ Xuân Hương</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Đề xuất bởi Huy • Dự kiến: <strong class="text-on-surface tabular-nums">60.000 ₫/người</strong></p>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant bg-surface-secondary px-md py-sm rounded-md">
+            &#34;Tranh thủ ghé lúc chiều mát trước khi đi ăn lẩu gà.&#34;
+          </p>
+
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline-variant">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">thumb_up</span>
+              <span id="prop-1-count" class="font-label text-label-md text-on-surface tabular-nums">3/4 người đồng ý</span>
+            </div>
+            <button type="button" id="prop-1-vote-btn" onclick="toggleVote(&#39;prop-1&#39;, 3)" class="min-h-[44px] px-md py-xs rounded-md bg-mint text-on-mint font-label text-label-md shrink-0">
+              Đã bình chọn
+            </button>
+          </div>
+
+          <div class="owner-controls grid grid-cols-2 gap-sm">
+            <button type="button" onclick="approveProposal(&#39;prop-1&#39;, &#39;Đạp vịt Hồ Xuân Hương&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-dark transition-colors">
+              Chốt vào lịch
+            </button>
+            <button type="button" onclick="rejectProposal(&#39;prop-1&#39;, &#39;Đạp vịt Hồ Xuân Hương&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-accent transition-colors">
+              Không chọn
+            </button>
+          </div>
+        </article>
+
+        <!-- Proposal 2: Pending -->
+        <article data-status="pending" id="prop-2" class="proposal-card bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="min-w-0">
+              <div class="flex items-center gap-xs flex-wrap">
+                <span class="px-sm py-1 rounded-full bg-surface-accent text-on-surface-accent font-label text-label-sm">Chờ duyệt</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Ngày 2 (01/05) • Chưa đặt giờ</span>
+              </div>
+              <h2 class="font-title text-title-md text-on-surface mt-xs">Mê Linh Coffee Garden</h2>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1">Đề xuất bởi Lan • Dự kiến: <strong class="text-on-surface tabular-nums">90.000 ₫/người</strong></p>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant bg-surface-secondary px-md py-sm rounded-md">
+            &#34;Nếu sáng săn mây xong còn khỏe thì chạy đèo Tà Nung uống cà phê.&#34;
+          </p>
+
+          <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline-variant">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">thumb_up</span>
+              <span id="prop-2-count" class="font-label text-label-md text-on-surface tabular-nums">2/4 người đồng ý</span>
+            </div>
+            <button type="button" id="prop-2-vote-btn" onclick="toggleVote(&#39;prop-2&#39;, 2)" class="min-h-[44px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant text-primary font-label text-label-md shrink-0">
+              + Bình chọn
+            </button>
+          </div>
+
+          <div class="owner-controls grid grid-cols-2 gap-sm">
+            <button type="button" onclick="approveProposal(&#39;prop-2&#39;, &#39;Mê Linh Coffee Garden&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-dark transition-colors">
+              Chốt vào lịch
+            </button>
+            <button type="button" onclick="rejectProposal(&#39;prop-2&#39;, &#39;Mê Linh Coffee Garden&#39;)" class="min-h-[44px] px-md py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-accent transition-colors">
+              Không chọn
+            </button>
+          </div>
+        </article>
+
+        <!-- Proposal 3: Approved -->
+        <article data-status="approved" id="prop-3" class="proposal-card bg-surface-secondary rounded-xl border border-outline-variant p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đã chốt vào Ngày 1</span>
+            <span class="font-label text-label-sm text-primary tabular-nums">4/4 đồng ý</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">Ăn tối Lẩu Gà Lá É Tao Ngộ</h2>
+          <p class="font-body text-body-sm text-on-surface-variant tabular-nums">19:00 • Dự kiến: 200.000 ₫/người</p>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-variant px-page-x py-md z-30">
+      <button type="button" onclick="openNewProposalSheet()" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span>Đề xuất hoạt động mới</span>
+      </button>
+    </div>
+
+    <!-- New Proposal Bottom Sheet -->
+    <div id="proposal-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Đề xuất hoạt động</h2>
+          <button type="button" onclick="closeNewProposalSheet()" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form onsubmit="submitNewProposal(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Tên địa điểm hoặc hoạt động</span>
+            <input id="new-prop-name" type="text" required placeholder="Ví dụ: Vườn hoa thành phố" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Ngày dự kiến</span>
+              <select id="new-prop-day" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="Ngày 1 (30/04)">Ngày 1 (30/04)</option>
+                <option value="Ngày 2 (01/05)">Ngày 2 (01/05)</option>
+                <option value="Ngày 3 (02/05)">Ngày 3 (02/05)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Dự trù / người (₫)</span>
+              <input id="new-prop-cost" type="text" value="100.000" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </label>
+          </div>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Lý do hoặc ghi chú cho nhóm</span>
+            <input id="new-prop-note" type="text" placeholder="Ví dụ: Gần khách sạn, dễ đi bộ" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+            Gửi đề xuất cho nhóm
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="vote-toast" hidden class="fixed bottom-[88px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-40">
+      <span id="vote-toast-text" class="font-body text-body-md">Đã cập nhật bình chọn.</span>
+      <button type="button" onclick="document.getElementById(&#39;vote-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    let isOwner = true;
+    const votedMap = { 'prop-1': true, 'prop-2': false };
+
+    function toggleVoteRole() {
+      isOwner = !isOwner;
+      document.getElementById('vote-role-btn').textContent = isOwner ? 'Chủ chuyến' : 'Thành viên';
+      document.querySelectorAll('.owner-controls').forEach(el => {
+        el.hidden = !isOwner;
+      });
+      showToast(isOwner ? 'Đang xem với quyền Chủ chuyến.' : 'Đang xem với quyền Thành viên (chỉ bình chọn).');
+    }
+
+    function filterProposals(status) {
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        const active = btn.dataset.filter === status;
+        btn.className = active
+          ? 'filter-chip min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0'
+          : 'filter-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0';
+      });
+      document.querySelectorAll('.proposal-card').forEach(card => {
+        card.hidden = status !== 'all' && card.dataset.status !== status;
+      });
+    }
+
+    function toggleVote(id, baseCount) {
+      votedMap[id] = !votedMap[id];
+      const voted = votedMap[id];
+      const count = id === 'prop-1' ? (voted ? 3 : 2) : (voted ? 3 : 2);
+      document.getElementById(id + '-count').textContent = count + '/4 người đồng ý';
+      const btn = document.getElementById(id + '-vote-btn');
+      if (voted) {
+        btn.textContent = 'Đã bình chọn';
+        btn.className = 'min-h-[44px] px-md py-xs rounded-md bg-mint text-on-mint font-label text-label-md shrink-0';
+      } else {
+        btn.textContent = '+ Bình chọn';
+        btn.className = 'min-h-[44px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant text-primary font-label text-label-md shrink-0';
+      }
+    }
+
+    function approveProposal(id, title) {
+      const card = document.getElementById(id);
+      if (card) {
+        card.dataset.status = 'approved';
+        card.className = 'proposal-card bg-surface-secondary rounded-xl border border-outline-variant p-lg flex flex-col gap-sm';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-sm">
+            <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Đã chốt vào lịch</span>
+            <span class="font-label text-label-sm text-primary tabular-nums">Đã thêm</span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface">${title}</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Chủ chuyến đã đưa hoạt động này vào lịch trình chính thức.</p>
+        `;
+      }
+      showToast('Đã chốt "' + title + '" vào lịch trình.');
+    }
+
+    function rejectProposal(id, title) {
+      const card = document.getElementById(id);
+      if (card) card.remove();
+      showToast('Đã bỏ qua đề xuất "' + title + '".');
+    }
+
+    function openNewProposalSheet() {
+      document.getElementById('proposal-sheet').hidden = false;
+    }
+
+    function closeNewProposalSheet() {
+      document.getElementById('proposal-sheet').hidden = true;
+    }
+
+    function submitNewProposal(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-prop-name').value.trim();
+      const day = document.getElementById('new-prop-day').value;
+      const cost = document.getElementById('new-prop-cost').value.trim() || '0';
+      const note = document.getElementById('new-prop-note').value.trim();
+      if (!name) return;
+
+      const list = document.getElementById('proposals-list');
+      const card = document.createElement('article');
+      card.dataset.status = 'pending';
+      card.className = 'proposal-card bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md';
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-sm">
+          <div class="min-w-0">
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="px-sm py-1 rounded-full bg-surface-accent text-on-surface-accent font-label text-label-sm">Chờ duyệt</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">${day} • Chưa đặt giờ</span>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface mt-xs">${name}</h2>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Đề xuất bởi Minh • Dự kiến: <strong class="text-on-surface tabular-nums">${cost} ₫/người</strong></p>
+          </div>
+        </div>
+        ${note ? `<p class="font-body text-body-sm text-on-surface-variant bg-surface-secondary px-md py-sm rounded-md">"${note}"</p>` : ''}
+        <div class="flex items-center justify-between gap-sm pt-xs border-t border-outline-variant">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">thumb_up</span>
+            <span class="font-label text-label-md text-on-surface tabular-nums">1/4 người đồng ý</span>
+          </div>
+          <span class="px-md py-xs rounded-md bg-mint text-on-mint font-label text-label-md">Đã bình chọn</span>
+        </div>
+      `;
+      list.prepend(card);
+      document.getElementById('new-prop-name').value = '';
+      document.getElementById('new-prop-note').value = '';
+      closeNewProposalSheet();
+      showToast('Đã gửi đề xuất "' + name + '" cho cả nhóm.');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('vote-toast');
+      document.getElementById('vote-toast-text').textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

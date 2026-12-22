@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thành viên và lời mời — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-md border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-md">
+        <a href="../lich-trinh/LichTrinh.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Quay lại Lịch trình" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thành viên</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Đà Lạt cùng hội bạn • 4 người</p>
+        </div>
+      </div>
+
+      <!-- Role Preview Toggle (Owner vs Member view-only) -->
+      <button type="button" id="role-toggle-btn" onclick="toggleRoleView()" class="min-h-[44px] px-md py-xs rounded-full bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">
+        Chế độ: Chủ chuyến
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x py-xl flex flex-col gap-xl">
+
+      <!-- Owner-only Management Actions -->
+      <section id="owner-actions" class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mời thêm bạn vào chuyến</h2>
+        <div class="flex gap-sm">
+          <input id="new-member-name" type="text" placeholder="Nhập tên bạn (ví dụ: Trang)" class="flex-1 min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <button type="button" onclick="addMemberByName()" class="min-h-[44px] px-lg py-sm rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-primary-dark transition-colors shrink-0">
+            Thêm
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" onclick="copyInviteLink()" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-md bg-surface-secondary text-on-surface-secondary border border-outline-variant hover:bg-surface-accent transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">link</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Chia sẻ link mời</span>
+          </button>
+          <button type="button" onclick="openInvitePreview()" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm rounded-md bg-surface-secondary text-on-surface-secondary border border-outline-variant hover:bg-surface-accent transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">visibility</span>
+            <span class="font-label text-label-md">Xem màn nhận mời</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Member View-only Notice -->
+      <div id="member-readonly-notice" hidden class="bg-surface-secondary rounded-xl border border-outline-variant p-lg flex items-start gap-md">
+        <span class="material-symbols-outlined text-on-surface-variant text-[20px] mt-xs" aria-hidden="true">lock</span>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Bạn đang xem với vai trò <strong>Thành viên</strong>. Chỉ Chủ chuyến (Minh) mới có quyền thêm hoặc phân quyền thành viên.
+        </p>
+      </div>
+
+      <!-- Members List -->
+      <section aria-labelledby="members-list-heading" class="flex flex-col gap-md">
+        <h2 id="members-list-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Danh sách thành viên</h2>
+        <div id="members-list" class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+
+          <!-- Minh -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-[44px] h-[44px] rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md shrink-0">M</div>
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Minh (Bạn)</p>
+                <p class="font-body text-body-sm text-primary" data-design-text-token="body-sm">Đã tham gia ứng dụng</p>
+              </div>
+            </div>
+            <span class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0">Chủ chuyến</span>
+          </div>
+
+          <!-- Lan -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-[44px] h-[44px] rounded-full bg-surface-accent text-on-surface-accent flex items-center justify-center font-headline text-title-md shrink-0">L</div>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lan</p>
+                <p id="lan-role-desc" class="font-body text-body-sm text-primary" data-design-text-token="body-sm">Đã tham gia • Được sửa lịch trình</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span id="lan-role-badge" class="px-md py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline-variant font-label text-label-sm">Biên tập viên</span>
+              <button type="button" id="lan-perm-btn" onclick="toggleEditorPerm(&#39;lan&#39;)" class="owner-perm-btn min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary hover:bg-surface-accent transition-colors">
+                Thu hồi
+              </button>
+            </div>
+          </div>
+
+          <!-- Huy -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md min-w-0">
+              <div class="w-[44px] h-[44px] rounded-full bg-mint text-on-mint flex items-center justify-center font-headline text-title-md shrink-0">H</div>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Huy</p>
+                <p id="huy-role-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Đã tham gia • Chỉ xem &amp; bình chọn</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span id="huy-role-badge" class="px-md py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Thành viên</span>
+              <button type="button" id="huy-perm-btn" onclick="toggleEditorPerm(&#39;huy&#39;)" class="owner-perm-btn min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary hover:bg-surface-accent transition-colors">
+                Cấp sửa lịch
+              </button>
+            </div>
+          </div>
+
+          <!-- An -->
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <div class="w-[44px] h-[44px] rounded-full bg-surface-secondary text-on-surface-variant border border-outline-variant flex items-center justify-center font-headline text-title-md shrink-0">A</div>
+              <div>
+                <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">An</p>
+                <p class="font-body text-body-sm text-warning" data-design-text-token="body-sm">Chưa vào app • Tính chia tiền theo tên</p>
+              </div>
+            </div>
+            <span class="px-md py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0">Thành viên</span>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Invite Receiver Modal Preview -->
+    <div id="invite-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-on-surface/40">
+      <div class="w-full max-w-[360px] bg-surface rounded-2xl border border-outline-variant overflow-hidden flex flex-col">
+        <img src="images/image_1.png" alt="Đà Lạt cùng hội bạn" class="w-full h-[140px] object-cover">
+        <div class="p-xl flex flex-col gap-md">
+          <span class="self-start px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Lời mời tham gia chuyến đi</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Đà Lạt cùng hội bạn</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums">
+            Minh mời bạn tham gia chuyến đi 3 ngày từ 30/04/2027 cùng 4 thành viên.
+          </p>
+          <div class="flex flex-col gap-sm pt-sm">
+            <button type="button" onclick="acceptInvitePreview()" class="w-full min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+              Tham gia
+            </button>
+            <button type="button" onclick="closeInvitePreview()" class="w-full min-h-[44px] rounded-md bg-surface-secondary text-on-surface font-label text-label-md">
+              Đóng xem trước
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="member-toast" hidden class="fixed bottom-[24px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-50">
+      <span id="member-toast-text" class="font-body text-body-md">Đã sao chép link mời.</span>
+      <button type="button" onclick="document.getElementById(&#39;member-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    let isOwner = true;
+    const editorPerms = { lan: true, huy: false };
+
+    function toggleRoleView() {
+      isOwner = !isOwner;
+      document.getElementById('owner-actions').hidden = !isOwner;
+      document.getElementById('member-readonly-notice').hidden = isOwner;
+      document.getElementById('role-toggle-btn').textContent = isOwner ? 'Chế độ: Chủ chuyến' : 'Chế độ: Thành viên';
+      document.querySelectorAll('.owner-perm-btn').forEach(btn => {
+        btn.hidden = !isOwner;
+      });
+    }
+
+    function toggleEditorPerm(memberId) {
+      editorPerms[memberId] = !editorPerms[memberId];
+      const isEd = editorPerms[memberId];
+      const name = memberId === 'lan' ? 'Lan' : 'Huy';
+      document.getElementById(memberId + '-role-badge').textContent = isEd ? 'Biên tập viên' : 'Thành viên';
+      document.getElementById(memberId + '-role-badge').className = isEd
+        ? 'px-md py-xs rounded-full bg-surface-secondary text-on-surface-secondary border border-outline-variant font-label text-label-sm'
+        : 'px-md py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm';
+      document.getElementById(memberId + '-role-desc').textContent = isEd
+        ? 'Đã tham gia • Được sửa lịch trình'
+        : 'Đã tham gia • Chỉ xem & bình chọn';
+      document.getElementById(memberId + '-role-desc').className = isEd
+        ? 'font-body text-body-sm text-primary'
+        : 'font-body text-body-sm text-on-surface-variant';
+      document.getElementById(memberId + '-perm-btn').textContent = isEd ? 'Thu hồi' : 'Cấp sửa lịch';
+      showToast(isEd ? `Đã cấp quyền Biên tập viên cho ${name}.` : `Đã thu hồi quyền sửa lịch của ${name}.`);
+    }
+
+    function addMemberByName() {
+      const input = document.getElementById('new-member-name');
+      const name = input.value.trim();
+      if (!name) return;
+      const list = document.getElementById('members-list');
+      const row = document.createElement('div');
+      row.className = 'p-lg flex items-center justify-between gap-md';
+      row.innerHTML = `
+        <div class="flex items-center gap-md">
+          <div class="w-[44px] h-[44px] rounded-full bg-surface-secondary text-on-surface-variant border border-outline-variant flex items-center justify-center font-headline text-title-md shrink-0">${name.charAt(0).toUpperCase()}</div>
+          <div>
+            <p class="font-title text-title-md text-on-surface">${name}</p>
+            <p class="font-body text-body-sm text-warning">Chưa vào app • Tính chia tiền theo tên</p>
+          </div>
+        </div>
+        <span class="px-md py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0">Thành viên</span>
+      `;
+      list.appendChild(row);
+      input.value = '';
+      showToast('Đã thêm "' + name + '" vào danh sách.');
+    }
+
+    function copyInviteLink() {
+      showToast('Đã sao chép link mời: travelgo.vn/moi/dalat-3004');
+    }
+
+    function openInvitePreview() {
+      document.getElementById('invite-modal').hidden = false;
+    }
+
+    function closeInvitePreview() {
+      document.getElementById('invite-modal').hidden = true;
+    }
+
+    function acceptInvitePreview() {
+      closeInvitePreview();
+      showToast('Bạn đã tham gia chuyến "Đà Lạt cùng hội bạn".');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('member-toast');
+      document.getElementById('member-toast-text').textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

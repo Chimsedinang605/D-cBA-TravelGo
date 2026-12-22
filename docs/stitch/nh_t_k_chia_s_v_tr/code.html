@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nhật ký &amp; Vị trí — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-x pt-lg pb-md flex flex-col gap-md border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-md">
+        <a href="../lich-trinh/LichTrinh.html" aria-label="Quay lại Lịch trình" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Nhật ký &amp; Vị trí</h1>
+          <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Đà Lạt cùng hội bạn • Riêng tư trong nhóm</p>
+        </div>
+      </div>
+
+      <!-- Sub-tabs: Nhật ký chuyến đi | Vị trí nhóm -->
+      <div role="tablist" aria-label="Nhật ký và vị trí" class="grid grid-cols-2 bg-surface-secondary p-xs rounded-lg border border-outline-variant">
+        <button type="button" role="tab" id="tab-journal" aria-selected="true" onclick="switchSubTab(&#39;journal&#39;)" class="min-h-[40px] px-md py-sm rounded-md bg-surface text-primary font-label text-label-md flex items-center justify-center">
+          Nhật ký chuyến đi
+        </button>
+        <button type="button" role="tab" id="tab-location" aria-selected="false" onclick="switchSubTab(&#39;location&#39;)" class="min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center">
+          Vị trí nhóm
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+
+      <!-- Tab 1: Nhật ký chuyến đi -->
+      <section id="panel-journal" class="flex flex-col gap-md">
+        <div class="bg-surface-secondary rounded-xl border border-outline-variant p-md flex items-center gap-md">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">lock</span>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Chỉ 4 thành viên trong chuyến đi xem được nhật ký này. Không đăng công khai.
+          </p>
+        </div>
+
+        <div id="journal-list" class="flex flex-col gap-md">
+          <article class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">M</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Minh</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027 • 15:20</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-xs">
+                <span class="px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Chia sẻ nhóm</span>
+                <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Ngày 1</span>
+              </div>
+            </div>
+            <img src="images/image_1.png" alt="Cà phê Túi Mơ To buổi chiều" class="w-full h-[140px] object-cover rounded-lg border border-outline-variant">
+            <p class="font-body text-body-md text-on-surface">
+              Cà phê Túi Mơ To đang nắng nhẹ, view thung lũng rất thoáng. Mọi người nhớ mang áo khoác mỏng cho buổi tối.
+            </p>
+            <div class="flex items-center gap-xs text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span>Cà phê Túi Mơ To</span>
+            </div>
+          </article>
+
+          <article class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-sm">
+                <span class="w-8 h-8 rounded-full bg-surface-accent text-on-surface-accent flex items-center justify-center font-label text-label-sm">L</span>
+                <div>
+                  <p class="font-title text-title-md text-on-surface">Lan</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027 • 09:00</p>
+                </div>
+              </div>
+              <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Ngày 1</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface">
+              Đã nhận phòng Homestay Đồi Thông, gửi xe ngay cổng chính. Chìa khóa dự phòng để ở bàn tiếp tân.
+            </p>
+            <div class="flex items-center gap-xs text-primary font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+              <span>Homestay Đồi Thông</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Tab 2: Vị trí nhóm (Opt-in) -->
+      <section id="panel-location" hidden class="flex flex-col gap-md">
+        <div class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface">Chia sẻ vị trí của tôi</h2>
+              <p id="my-share-status" class="font-body text-body-sm text-primary tabular-nums">Đang chia sẻ • Tự tắt sau 60 phút</p>
+            </div>
+            <span id="share-status-pill" class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0">Đang chia sẻ</span>
+          </div>
+          <div class="grid grid-cols-3 gap-sm">
+            <button type="button" id="btn-share-15" onclick="startShare(15)" class="min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-accent">
+              15 phút
+            </button>
+            <button type="button" id="btn-share-60" onclick="startShare(60)" class="min-h-[44px] px-sm py-xs rounded-md bg-primary text-on-primary font-label text-label-sm">
+              60 phút
+            </button>
+            <button type="button" id="btn-share-stop" onclick="stopShare()" class="min-h-[44px] px-sm py-xs rounded-md bg-error-container text-on-error-container font-label text-label-sm">
+              Dừng
+            </button>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant bg-surface-secondary px-md py-sm rounded-md">
+            Vị trí chỉ hiển thị cho thành viên trong chuyến đi khi bạn chủ động bật và tự động tắt khi hết 15 hoặc 60 phút.
+          </p>
+        </div>
+
+        <h2 class="font-headline text-headline-md text-on-surface">Trạng thái thành viên</h2>
+        <div class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md shrink-0">M</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">Minh (Bạn)</p>
+                <p id="minh-loc-text" class="font-body text-body-sm text-primary tabular-nums">Gần Cà phê Túi Mơ To • 2 phút trước</p>
+              </div>
+            </div>
+            <span id="minh-loc-badge" class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0">Đang bật</span>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-10 h-10 rounded-full bg-surface-accent text-on-surface-accent flex items-center justify-center font-headline text-title-md shrink-0">L</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">Lan</p>
+                <p class="font-body text-body-sm text-primary tabular-nums">Gần Cà phê Túi Mơ To • 5 phút trước</p>
+              </div>
+            </div>
+            <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0">Đang bật</span>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-10 h-10 rounded-full bg-mint text-on-mint flex items-center justify-center font-headline text-title-md shrink-0">H</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">Huy</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Đang tắt chia sẻ vị trí</p>
+              </div>
+            </div>
+            <span class="px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0">Đã tắt</span>
+          </div>
+
+          <div class="p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-10 h-10 rounded-full bg-surface-secondary text-on-surface-variant border border-outline-variant flex items-center justify-center font-headline text-title-md shrink-0">A</span>
+              <div>
+                <p class="font-title text-title-md text-on-surface">An</p>
+                <p class="font-body text-body-sm text-warning">Chưa tham gia ứng dụng</p>
+              </div>
+            </div>
+            <span class="px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0">Chưa có</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA (Journal tab) -->
+    <div id="journal-cta" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-variant px-page-x py-md z-30">
+      <button type="button" onclick="openJournalSheet()" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+        <span>Ghi nhật ký mới</span>
+      </button>
+    </div>
+
+    <!-- New Journal Entry Bottom Sheet -->
+    <div id="journal-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Ghi nhật ký chuyến đi</h2>
+          <button type="button" onclick="closeJournalSheet()" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form onsubmit="saveJournalEntry(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Nội dung ghi chú</span>
+            <textarea id="journal-text" rows="3" required placeholder="Ghi lại lưu ý, đường đi hoặc kỷ niệm cho cả nhóm..." class="rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Gắn địa điểm (không bắt buộc)</span>
+            <input id="journal-place" type="text" placeholder="Ví dụ: Chợ đêm Đà Lạt" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <div class="grid grid-cols-2 gap-sm">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface">Quyền xem</span>
+              <select id="journal-privacy" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="Chia sẻ nhóm" selected>Chia sẻ nhóm</option>
+                <option value="Riêng tư">Riêng tư (chỉ mình tôi)</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-sm min-h-[44px] pt-6 cursor-pointer">
+              <input id="journal-photo" type="checkbox" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Đính kèm ảnh</span>
+            </label>
+          </div>
+          <button type="submit" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+            Lưu nhật ký
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="journal-toast" hidden class="fixed bottom-[88px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-40">
+      <span id="journal-toast-text" class="font-body text-body-md">Đã lưu nhật ký.</span>
+      <button type="button" onclick="document.getElementById(&#39;journal-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="85fffaaf58fbf9c7===../../images/dalat_hero.jpg">
+    let myShareOn = true;
+
+    function switchSubTab(tab) {
+      const isJournal = tab === 'journal';
+      document.getElementById('panel-journal').hidden = !isJournal;
+      document.getElementById('panel-location').hidden = isJournal;
+      document.getElementById('journal-cta').hidden = !isJournal;
+
+      document.getElementById('tab-journal').setAttribute('aria-selected', isJournal ? 'true' : 'false');
+      document.getElementById('tab-location').setAttribute('aria-selected', isJournal ? 'false' : 'true');
+
+      document.getElementById('tab-journal').className = isJournal
+        ? 'min-h-[40px] px-md py-sm rounded-md bg-surface text-primary font-label text-label-md flex items-center justify-center'
+        : 'min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center';
+      document.getElementById('tab-location').className = !isJournal
+        ? 'min-h-[40px] px-md py-sm rounded-md bg-surface text-primary font-label text-label-md flex items-center justify-center'
+        : 'min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center';
+    }
+
+    function startShare(mins) {
+      document.getElementById('btn-share-15').className = mins === 15
+        ? 'min-h-[44px] px-sm py-xs rounded-md bg-primary text-on-primary font-label text-label-sm'
+        : 'min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-accent';
+      document.getElementById('btn-share-60').className = mins === 60
+        ? 'min-h-[44px] px-sm py-xs rounded-md bg-primary text-on-primary font-label text-label-sm'
+        : 'min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-accent';
+      document.getElementById('share-status-pill').textContent = 'Đang chia sẻ';
+      document.getElementById('share-status-pill').className = 'px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0';
+      document.getElementById('my-share-status').textContent = 'Đang chia sẻ • Tự tắt sau ' + mins + ' phút';
+      document.getElementById('my-share-status').className = 'font-body text-body-sm text-primary tabular-nums';
+      document.getElementById('minh-loc-text').textContent = 'Gần Cà phê Túi Mơ To • Vừa cập nhật';
+      document.getElementById('minh-loc-text').className = 'font-body text-body-sm text-primary tabular-nums';
+      document.getElementById('minh-loc-badge').textContent = 'Đang bật';
+      document.getElementById('minh-loc-badge').className = 'px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0';
+      showToast('Đã bật chia sẻ vị trí trong ' + mins + ' phút.');
+    }
+
+    function stopShare() {
+      document.getElementById('btn-share-15').className = 'min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-accent';
+      document.getElementById('btn-share-60').className = 'min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-accent';
+      document.getElementById('share-status-pill').textContent = 'Đã dừng';
+      document.getElementById('share-status-pill').className = 'px-md py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0';
+      document.getElementById('my-share-status').textContent = 'Đã dừng • Nhóm không thấy vị trí của bạn';
+      document.getElementById('my-share-status').className = 'font-body text-body-sm text-on-surface-variant';
+      document.getElementById('minh-loc-text').textContent = 'Đang tắt chia sẻ vị trí';
+      document.getElementById('minh-loc-text').className = 'font-body text-body-sm text-on-surface-variant';
+      document.getElementById('minh-loc-badge').textContent = 'Đã tắt';
+      document.getElementById('minh-loc-badge').className = 'px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0';
+      showToast('Đã dừng chia sẻ vị trí.');
+    }
+
+    function openJournalSheet() {
+      document.getElementById('journal-sheet').hidden = false;
+    }
+
+    function closeJournalSheet() {
+      document.getElementById('journal-sheet').hidden = true;
+    }
+
+    function saveJournalEntry(e) {
+      e.preventDefault();
+      const text = document.getElementById('journal-text').value.trim();
+      const place = document.getElementById('journal-place').value.trim();
+      const privacy = document.getElementById('journal-privacy').value;
+      const hasPhoto = document.getElementById('journal-photo').checked;
+      if (!text) return;
+
+      const list = document.getElementById('journal-list');
+      const article = document.createElement('article');
+      article.className = 'bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-sm';
+      article.innerHTML = `
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-sm">M</span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Minh</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027 • Vừa xong</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-xs">
+            <span class="px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">${privacy}</span>
+            <span class="px-sm py-1 rounded-full bg-mint text-on-mint font-label text-label-sm">Ngày 1</span>
+          </div>
+        </div>
+        ${hasPhoto ? '<img src="images/image_2.png" alt="Ảnh nhật ký chuyến đi" class="w-full h-[140px] object-cover rounded-lg border border-outline-variant">' : ''}
+        <p class="font-body text-body-md text-on-surface">${text}</p>
+        ${place ? `<div class="flex items-center gap-xs text-primary font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span><span>${place}</span></div>` : ''}
+      `;
+      list.prepend(article);
+      document.getElementById('journal-text').value = '';
+      document.getElementById('journal-place').value = '';
+      document.getElementById('journal-photo').checked = false;
+      closeJournalSheet();
+      showToast('Đã lưu nhật ký (' + privacy + ').');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('journal-toast');
+      document.getElementById('journal-toast-text').textContent = msg;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

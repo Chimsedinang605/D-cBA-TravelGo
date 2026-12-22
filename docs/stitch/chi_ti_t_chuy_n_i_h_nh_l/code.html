@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết chuyến đi — Hành lý — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Trip Shell Header -->
+    <header class="bg-surface border-b border-outline-variant px-page-x pt-lg pb-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md">
+          <a href="../danh-sach-chuyen-di/DanhSachChuyenDi.html" aria-label="Quay lại Danh sách chuyến đi" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Đà Lạt cùng hội bạn</h1>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027 • 4 thành viên</p>
+          </div>
+        </div>
+        <a href="../thanh-vien/ThanhVien.html" class="inline-flex items-center gap-xs min-h-[44px] px-md py-xs rounded-full bg-surface-secondary border border-outline-variant font-label text-label-md text-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          <span>4</span>
+        </a>
+      </div>
+
+      <!-- 3 Trip Tabs: Lịch trình | Chi phí | Hành lý -->
+      <div role="tablist" aria-label="Chi tiết chuyến đi" class="grid grid-cols-3 bg-surface-secondary p-xs rounded-lg border border-outline-variant">
+        <a role="tab" aria-selected="false" href="../lich-trinh/LichTrinh.html" class="min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center">
+          <span>Lịch trình</span>
+        </a>
+        <a role="tab" aria-selected="false" href="../chi-phi/ChiPhi.html" class="min-h-[40px] px-md py-sm rounded-md text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center">
+          <span>Chi phí</span>
+        </a>
+        <a role="tab" aria-selected="true" href="../hanh-ly/HanhLy.html" class="min-h-[40px] px-md py-sm rounded-md bg-surface text-primary font-label text-label-md flex items-center justify-center">
+          <span>Hành lý</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Packing Checklist -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+
+      <!-- Progress Summary -->
+      <section class="bg-surface rounded-xl border border-outline-variant p-lg flex items-center justify-between gap-md">
+        <div>
+          <h2 class="font-title text-title-md text-on-surface">Tiến độ chuẩn bị</h2>
+          <p id="packing-summary" class="font-body text-body-sm text-on-surface-variant tabular-nums mt-xs">Đã chuẩn bị 2 / 4 vật dụng</p>
+        </div>
+        <span id="packing-badge" class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm tabular-nums">50%</span>
+      </section>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Lọc hành lý">
+        <button type="button" data-filter="all" onclick="filterPacking(&#39;all&#39;, this)" class="pack-filter-btn min-h-[40px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">Tất cả</button>
+        <button type="button" data-filter="pending" onclick="filterPacking(&#39;pending&#39;, this)" class="pack-filter-btn min-h-[40px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Chưa chuẩn bị</button>
+        <button type="button" data-filter="mine" onclick="filterPacking(&#39;mine&#39;, this)" class="pack-filter-btn min-h-[40px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Của tôi (Minh)</button>
+        <button type="button" data-filter="unassigned" onclick="filterPacking(&#39;unassigned&#39;, this)" class="pack-filter-btn min-h-[40px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Chưa phân công</button>
+      </div>
+
+      <!-- Checklist Items -->
+      <section aria-label="Danh sách vật dụng" class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant" id="packing-list">
+
+        <div data-owner="Cả nhóm" data-done="true" class="pack-row p-lg flex items-center justify-between gap-md min-h-[56px]">
+          <label class="flex items-center gap-md cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" checked onchange="toggleItem(this)" class="pack-check w-5 h-5 rounded text-primary focus:ring-primary shrink-0">
+            <div class="min-w-0">
+              <p class="item-title font-title text-title-md text-on-surface-variant line-through">Áo khoác ấm &amp; khăn choàng</p>
+              <p class="item-sub font-body text-body-sm text-on-surface-variant">Phụ trách: Cả nhóm • Đã chuẩn bị</p>
+            </div>
+          </label>
+          <span class="status-chip px-sm py-xs rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0">Xong</span>
+        </div>
+
+        <div data-owner="Huy" data-done="true" class="pack-row p-lg flex items-center justify-between gap-md min-h-[56px]">
+          <label class="flex items-center gap-md cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" checked onchange="toggleItem(this)" class="pack-check w-5 h-5 rounded text-primary focus:ring-primary shrink-0">
+            <div class="min-w-0">
+              <p class="item-title font-title text-title-md text-on-surface-variant line-through">Sạc dự phòng 20.000mAh</p>
+              <p class="item-sub font-body text-body-sm text-on-surface-variant">Phụ trách: Huy • Đã chuẩn bị</p>
+            </div>
+          </label>
+          <span class="status-chip px-sm py-xs rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0">Xong</span>
+        </div>
+
+        <div data-owner="Lan" data-done="false" class="pack-row p-lg flex items-center justify-between gap-md min-h-[56px]">
+          <label class="flex items-center gap-md cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" onchange="toggleItem(this)" class="pack-check w-5 h-5 rounded text-primary focus:ring-primary shrink-0">
+            <div class="min-w-0">
+              <p class="item-title font-title text-title-md text-on-surface text-balance">Túi thuốc cá nhân &amp; dầu gió</p>
+              <p class="item-sub font-body text-body-sm text-on-surface-variant">Phụ trách: Lan • Chưa chuẩn bị</p>
+            </div>
+          </label>
+          <button type="button" onclick="openReassignModal(this)" class="min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary shrink-0">Đổi người</button>
+        </div>
+
+        <div data-owner="Minh" data-done="false" class="pack-row p-lg flex items-center justify-between gap-md min-h-[56px]">
+          <label class="flex items-center gap-md cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" onchange="toggleItem(this)" class="pack-check w-5 h-5 rounded text-primary focus:ring-primary shrink-0">
+            <div class="min-w-0">
+              <p class="item-title font-title text-title-md text-on-surface text-balance">Giấy tờ tùy thân &amp; bằng lái xe</p>
+              <p class="item-sub font-body text-body-sm text-on-surface-variant">Phụ trách: Minh • Chưa chuẩn bị</p>
+            </div>
+          </label>
+          <button type="button" onclick="openReassignModal(this)" class="min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary shrink-0">Đổi người</button>
+        </div>
+
+        <!-- Unassigned Item Distinction -->
+        <div data-owner="unassigned" data-done="false" class="pack-row p-lg flex items-center justify-between gap-md min-h-[56px] bg-surface-secondary">
+          <label class="flex items-center gap-md cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" onchange="toggleItem(this)" class="pack-check w-5 h-5 rounded text-primary focus:ring-primary shrink-0">
+            <div class="min-w-0">
+              <p class="item-title font-title text-title-md text-on-surface">Ô gấp gọn / Áo mưa</p>
+              <p class="item-sub font-body text-body-sm text-warning">Chưa phân công người mang</p>
+            </div>
+          </label>
+          <button type="button" onclick="openReassignModal(this)" class="min-h-[44px] px-md py-xs rounded-md bg-primary text-on-primary font-label text-label-sm shrink-0">Giao người</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom CTA: Thêm vật dụng -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-variant px-page-x py-md z-30">
+      <button type="button" onclick="document.getElementById(&#39;packing-sheet&#39;).hidden = false" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span>Thêm vật dụng</span>
+      </button>
+    </div>
+
+    <!-- Bottom Sheet: Thêm vật dụng -->
+    <div id="packing-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Thêm vật dụng cần mang</h2>
+          <button type="button" onclick="document.getElementById(&#39;packing-sheet&#39;).hidden = true" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="addPackingItem(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Tên vật dụng</span>
+            <input id="item-name" type="text" required placeholder="Ví dụ: Ô gấp gọn hoặc áo mưa" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Người phụ trách</span>
+            <select id="item-owner" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Cả nhóm">Cả nhóm</option>
+              <option value="Minh">Minh</option>
+              <option value="Lan">Lan</option>
+              <option value="Huy">Huy</option>
+              <option value="An">An</option>
+            </select>
+          </label>
+          <button type="submit" class="mt-sm w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+            Lưu vật dụng
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet: Giao / Đổi người phụ trách -->
+    <div id="reassign-modal" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Phân công người mang</h2>
+          <button type="button" onclick="document.getElementById(&#39;reassign-modal&#39;).hidden = true" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-sm">
+          <button type="button" onclick="assignOwner(&#39;Minh&#39;)" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-left font-label text-label-md text-on-surface hover:bg-surface-accent">Minh</button>
+          <button type="button" onclick="assignOwner(&#39;Lan&#39;)" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-left font-label text-label-md text-on-surface hover:bg-surface-accent">Lan</button>
+          <button type="button" onclick="assignOwner(&#39;Huy&#39;)" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-left font-label text-label-md text-on-surface hover:bg-surface-accent">Huy</button>
+          <button type="button" onclick="assignOwner(&#39;An&#39;)" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-left font-label text-label-md text-on-surface hover:bg-surface-accent">An</button>
+          <button type="button" onclick="assignOwner(&#39;Cả nhóm&#39;)" class="min-h-[44px] px-lg py-sm rounded-md bg-surface-secondary border border-outline-variant text-left font-label text-label-md text-on-surface hover:bg-surface-accent">Cả nhóm</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentReassignRow = null;
+    let activePackFilter = 'all';
+
+    function updatePackingStats() {
+      const checks = document.querySelectorAll('.pack-check');
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const total = checks.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('packing-summary').textContent = 'Đã chuẩn bị ' + done + ' / ' + total + ' vật dụng';
+      document.getElementById('packing-badge').textContent = pct + '%';
+    }
+
+    function filterPacking(filter, btn) {
+      activePackFilter = filter;
+      document.querySelectorAll('.pack-filter-btn').forEach(b => {
+        b.className = 'pack-filter-btn min-h-[40px] px-md py-xs rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0';
+      });
+      btn.className = 'pack-filter-btn min-h-[40px] px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0';
+
+      document.querySelectorAll('.pack-row').forEach(row => {
+        const owner = row.dataset.owner;
+        const done = row.dataset.done === 'true';
+        const show =
+          filter === 'all' ||
+          (filter === 'pending' && !done) ||
+          (filter === 'mine' && owner === 'Minh') ||
+          (filter === 'unassigned' && owner === 'unassigned');
+        row.hidden = !show;
+      });
+    }
+
+    function toggleItem(checkbox) {
+      const row = checkbox.closest('.pack-row');
+      const title = row.querySelector('.item-title');
+      const sub = row.querySelector('.item-sub');
+      const chip = row.querySelector('.status-chip');
+      row.dataset.done = checkbox.checked ? 'true' : 'false';
+      const owner = row.dataset.owner;
+      const ownerText = owner === 'unassigned' ? 'Chưa phân công người mang' : 'Phụ trách: ' + owner;
+
+      if (checkbox.checked) {
+        title.className = 'item-title font-title text-title-md text-on-surface-variant line-through';
+        sub.textContent = ownerText + ' • Đã chuẩn bị';
+        if (chip) {
+          chip.className = 'status-chip px-sm py-xs rounded-full bg-mint text-on-mint font-label text-label-sm shrink-0';
+          chip.textContent = 'Xong';
+        }
+      } else {
+        title.className = 'item-title font-title text-title-md text-on-surface';
+        sub.textContent = owner === 'unassigned' ? 'Chưa phân công người mang' : ownerText + ' • Chưa chuẩn bị';
+        if (chip) {
+          chip.className = 'status-chip px-sm py-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm shrink-0';
+          chip.textContent = 'Chờ';
+        }
+      }
+      updatePackingStats();
+    }
+
+    function openReassignModal(btn) {
+      currentReassignRow = btn.closest('.pack-row');
+      document.getElementById('reassign-modal').hidden = false;
+    }
+
+    function assignOwner(owner) {
+      if (!currentReassignRow) return;
+      currentReassignRow.dataset.owner = owner;
+      currentReassignRow.classList.remove('bg-surface-secondary');
+      const sub = currentReassignRow.querySelector('.item-sub');
+      const done = currentReassignRow.dataset.done === 'true';
+      sub.className = 'item-sub font-body text-body-sm text-on-surface-variant';
+      sub.textContent = 'Phụ trách: ' + owner + (done ? ' • Đã chuẩn bị' : ' • Chưa chuẩn bị');
+      const btn = currentReassignRow.querySelector('button');
+      if (btn) {
+        btn.textContent = 'Đổi người';
+        btn.className = 'min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary shrink-0';
+      }
+      document.getElementById('reassign-modal').hidden = true;
+    }
+
+    function addPackingItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('item-name').value.trim();
+      const owner = document.getElementById('item-owner').value;
+      if (!name) return;
+      const list = document.getElementById('packing-list');
+      const row = document.createElement('div');
+      row.dataset.owner = owner;
+      row.dataset.done = 'false';
+      row.className = 'pack-row p-lg flex items-center justify-between gap-md min-h-[56px]';
+      row.innerHTML = `
+        <label class="flex items-center gap-md cursor-pointer flex-1 min-w-0">
+          <input type="checkbox" onchange="toggleItem(this)" class="pack-check w-5 h-5 rounded text-primary focus:ring-primary shrink-0">
+          <div class="min-w-0">
+            <p class="item-title font-title text-title-md text-on-surface">${name}</p>
+            <p class="item-sub font-body text-body-sm text-on-surface-variant">Phụ trách: ${owner} • Chưa chuẩn bị</p>
+          </div>
+        </label>
+        <button type="button" onclick="openReassignModal(this)" class="min-h-[44px] px-sm py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary shrink-0">Đổi người</button>
+      `;
+      list.appendChild(row);
+      document.getElementById('item-name').value = '';
+      document.getElementById('packing-sheet').hidden = true;
+      updatePackingStats();
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-sm border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-md">
+        <a href="../lich-trinh/LichTrinh.html" aria-label="Quay lại Lịch trình" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <div class="flex items-center gap-xs">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Thông báo</h1>
+            <span id="unread-badge" class="px-sm py-1 rounded-full bg-error text-on-primary font-label text-label-sm tabular-nums">2 mới</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cập nhật từ chuyến đi của bạn</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="markAllRead()" class="min-h-[44px] px-md py-xs rounded-md bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary hover:bg-surface-accent transition-colors shrink-0">
+        Đọc tất cả
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-x py-lg flex flex-col gap-lg">
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs" role="group" aria-label="Lọc thông báo">
+        <button type="button" data-filter="all" onclick="filterNotifs(&#39;all&#39;)" class="notif-chip min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">Tất cả</button>
+        <button type="button" data-filter="unread" onclick="filterNotifs(&#39;unread&#39;)" class="notif-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Chưa đọc</button>
+        <button type="button" data-filter="finance" onclick="filterNotifs(&#39;finance&#39;)" class="notif-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0">Quỹ &amp; Chi phí</button>
+      </div>
+
+      <!-- Notification List -->
+      <section aria-label="Danh sách thông báo" class="flex flex-col gap-md">
+
+        <!-- Unread 1: Group Fund -->
+        <a href="../quy-nhom/QuyNhom.html" data-unread="true" data-category="finance" class="notif-item bg-surface rounded-xl border-2 border-primary p-lg flex items-start gap-md hover:bg-surface-secondary transition-colors">
+          <div class="w-[40px] h-[40px] rounded-full bg-mint text-on-mint flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface">Lan đã báo góp quỹ 500.000 ₫</span>
+              <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Chưa đọc"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Chờ chủ chuyến xác nhận khoản góp vào quỹ nhóm Đà Lạt.</p>
+            <span class="font-body text-body-sm text-primary tabular-nums">10 phút trước • Xem Quỹ nhóm</span>
+          </div>
+        </a>
+
+        <!-- Unread 2: Proposal -->
+        <a href="../binh-chon/BinhChon.html" data-unread="true" data-category="trip" class="notif-item bg-surface rounded-xl border-2 border-primary p-lg flex items-start gap-md hover:bg-surface-secondary transition-colors">
+          <div class="w-[40px] h-[40px] rounded-full bg-surface-accent text-on-surface-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_vote</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface">Huy đề xuất hoạt động mới</span>
+              <span class="unread-dot w-2 h-2 rounded-full bg-primary shrink-0" aria-label="Chưa đọc"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">Đạp vịt Hồ Xuân Hương cho Ngày 1 (30/04) — cần bạn bỏ phiếu.</p>
+            <span class="font-body text-body-sm text-primary tabular-nums">35 phút trước • Mở Bình chọn</span>
+          </div>
+        </a>
+
+        <!-- Read 3: Itinerary -->
+        <a href="../lich-trinh/LichTrinh.html" data-unread="false" data-category="trip" class="notif-item bg-surface-secondary rounded-xl border border-outline-variant p-lg flex items-start gap-md hover:bg-surface-accent transition-colors">
+          <div class="w-[40px] h-[40px] rounded-full bg-surface text-on-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <span class="font-title text-title-md text-on-surface">Minh đã chốt lịch trình Ngày 1</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Cà phê Túi Mơ To lúc 15:00 đã được thêm vào lịch chính thức.</p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Hôm qua, 20:15</span>
+          </div>
+        </a>
+
+        <!-- Read 4: Expense -->
+        <a href="../chi-phi/ChiPhi.html" data-unread="false" data-category="finance" class="notif-item bg-surface-secondary rounded-xl border border-outline-variant p-lg flex items-start gap-md hover:bg-surface-accent transition-colors">
+          <div class="w-[40px] h-[40px] rounded-full bg-surface text-on-surface-variant border border-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-xs">
+            <span class="font-title text-title-md text-on-surface">Lan đã thêm khoản chi 800.000 ₫</span>
+            <p class="font-body text-body-sm text-on-surface-variant">Ăn tối Lẩu Gà Lá É • Chia đều 4 người (200.000 ₫/người).</p>
+            <span class="font-body text-body-sm text-on-surface-variant tabular-nums">30/04/2027, 21:05</span>
+          </div>
+        </a>
+
+      </section>
+
+      <!-- Empty Unread State -->
+      <div id="notif-empty" hidden class="bg-surface rounded-xl border border-outline-variant p-xl flex flex-col items-center text-center gap-sm">
+        <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">notifications_paused</span>
+        <p class="font-title text-title-md text-on-surface">Không còn thông báo chưa đọc</p>
+        <p class="font-body text-body-sm text-on-surface-variant">Bạn đã xem hết mọi cập nhật mới nhất của chuyến đi.</p>
+      </div>
+
+    </main>
+
+    <!-- Toast -->
+    <div id="notif-toast" hidden class="fixed bottom-[24px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-50">
+      <span id="notif-toast-text" class="font-body text-body-md">Đã đánh dấu tất cả là đã đọc.</span>
+      <button type="button" onclick="document.getElementById(&#39;notif-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    let currentFilter = 'all';
+
+    function filterNotifs(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.notif-chip').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'notif-chip min-h-[44px] px-lg py-sm rounded-full bg-primary text-on-primary font-label text-label-md shrink-0'
+          : 'notif-chip min-h-[44px] px-lg py-sm rounded-full bg-surface border border-outline-variant text-on-surface font-label text-label-md shrink-0';
+      });
+      let visibleCount = 0;
+      document.querySelectorAll('.notif-item').forEach(item => {
+        const show =
+          filter === 'all' ||
+          (filter === 'unread' && item.dataset.unread === 'true') ||
+          (filter === 'finance' && item.dataset.category === 'finance');
+        item.hidden = !show;
+        if (show) visibleCount++;
+      });
+      document.getElementById('notif-empty').hidden = visibleCount > 0;
+    }
+
+    function markAllRead() {
+      document.querySelectorAll('.notif-item').forEach(item => {
+        item.dataset.unread = 'false';
+        item.className = 'notif-item bg-surface-secondary rounded-xl border border-outline-variant p-lg flex items-start gap-md hover:bg-surface-accent transition-colors';
+        const dot = item.querySelector('.unread-dot');
+        if (dot) dot.remove();
+      });
+      const badge = document.getElementById('unread-badge');
+      badge.textContent = '0 mới';
+      badge.className = 'px-sm py-1 rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm tabular-nums';
+      filterNotifs(currentFilter);
+      const toast = document.getElementById('notif-toast');
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3000);
+    }
+  </script>
+
+
+</body></html>

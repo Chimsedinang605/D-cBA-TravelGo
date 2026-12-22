@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết địa điểm — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Hero Image with Back & Favorite Toggle -->
+    <header class="relative">
+      <img src="images/image_1.png" alt="Cà phê Túi Mơ To tại Đà Lạt" class="w-full h-[220px] object-cover">
+      <div class="absolute inset-x-0 top-0 p-lg flex items-center justify-between">
+        <a href="../dia-diem/DiaDiem.html" aria-label="Quay lại Địa điểm" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface border border-outline-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <button id="fav-btn" type="button" onclick="toggleFavorite()" aria-label="Lưu yêu thích" aria-pressed="true" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-primary border border-outline-variant">
+          <span id="fav-icon" class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Place Details (No star rating, no booking button) -->
+    <main class="flex-1 px-page-x py-lg pb-[104px] flex flex-col gap-lg">
+      <section class="flex flex-col gap-xs">
+        <div class="flex items-center gap-xs flex-wrap">
+          <span class="px-md py-xs rounded-full bg-mint text-on-mint font-label text-label-sm">Cà phê • Đà Lạt</span>
+          <span class="inline-flex items-center gap-1 px-md py-xs rounded-full bg-surface-secondary border border-outline-variant font-label text-label-sm text-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+            <span>Đã xác minh</span>
+          </span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface mt-xs">Cà phê Túi Mơ To</h1>
+        <p class="font-body text-body-md text-on-surface-variant flex items-center gap-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+          Hẻm 31 Sào Nam, Phường 11, Đà Lạt
+        </p>
+      </section>
+
+      <!-- Key Info Card + Weekly Hours -->
+      <section class="bg-surface rounded-xl border border-outline-variant divide-y divide-outline-variant">
+        <div class="p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex items-center gap-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">schedule</span>
+              <span class="font-body text-body-md">Giờ mở cửa hôm nay</span>
+            </div>
+            <button type="button" onclick="toggleWeeklyHours()" class="font-label text-label-md text-primary tabular-nums hover:underline">
+              07:00 – 21:30 ▾
+            </button>
+          </div>
+          <div id="weekly-hours" hidden class="bg-surface-secondary rounded-lg p-md flex flex-col gap-xs text-body-sm text-on-surface-variant tabular-nums">
+            <div class="flex justify-between"><span>Thứ 2 – Thứ 6</span><span class="text-on-surface">07:00 – 21:30</span></div>
+            <div class="flex justify-between"><span>Thứ 7 – Chủ nhật</span><span class="text-on-surface">06:30 – 22:00</span></div>
+          </div>
+        </div>
+        <div class="p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">payments</span>
+            <span class="font-body text-body-md">Chi phí tham khảo</span>
+          </div>
+          <span class="font-label text-label-lg text-primary tabular-nums">60.000 ₫/người</span>
+        </div>
+        <div class="p-lg flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">fact_check</span>
+            <span class="font-body text-body-md">Nguồn thông tin</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums">Biên tập TravelGo • 04/2027</span>
+        </div>
+      </section>
+
+      <!-- Description -->
+      <section class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-on-surface">Giới thiệu</h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          Quán cà phê nhà gỗ mộc mạc nằm trên sườn đồi nhìn ra thung lũng thông và vườn cúc họa mi. Phù hợp để cả nhóm nghỉ chân buổi chiều, chụp ảnh và trò chuyện trước khi ăn tối.
+        </p>
+      </section>
+
+      <!-- Secondary Actions: Xem bản đồ, Lưu yêu thích, Báo sai thông tin -->
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" onclick="document.getElementById(&#39;map-modal&#39;).hidden = false" class="min-h-[44px] px-md py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs hover:bg-surface-accent transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">map</span>
+          <span>Xem bản đồ</span>
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;report-sheet&#39;).hidden = false" class="min-h-[44px] px-md py-sm rounded-md bg-surface-secondary border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center gap-xs hover:bg-surface-accent transition-colors">
+          <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">flag</span>
+          <span>Báo sai thông tin</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom CTA: Thêm vào lịch trình -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-surface border-t border-outline-variant px-page-x py-md z-30">
+      <a href="../lich-trinh/LichTrinh.html" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-sm hover:bg-primary-dark transition-colors">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_available</span>
+        <span>Thêm vào lịch trình</span>
+      </a>
+    </div>
+
+    <!-- Map Modal -->
+    <div id="map-modal" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Vị trí trên bản đồ</h2>
+          <button type="button" onclick="document.getElementById(&#39;map-modal&#39;).hidden = true" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="h-[180px] rounded-xl bg-surface-secondary border border-outline-variant flex flex-col items-center justify-center gap-xs text-center p-lg relative">
+          <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">location_on</span>
+          <p class="font-title text-title-md text-on-surface">Cà phê Túi Mơ To</p>
+          <p class="font-body text-body-sm text-on-surface-variant">Hẻm 31 Sào Nam, Phường 11, Đà Lạt (cách trung tâm 4,5 km)</p>
+          <span class="absolute bottom-2 right-3 font-body text-body-sm text-on-surface-variant">© OpenStreetMap</span>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;map-modal&#39;).hidden = true" class="w-full min-h-[44px] rounded-md bg-primary text-on-primary font-label text-label-lg">
+          Đóng bản đồ
+        </button>
+      </div>
+    </div>
+
+    <!-- Report Wrong Info Sheet -->
+    <div id="report-sheet" hidden class="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/40">
+      <div class="w-full max-w-[430px] bg-surface rounded-t-2xl border-t border-outline-variant p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Báo sai thông tin địa điểm</h2>
+          <button type="button" onclick="document.getElementById(&#39;report-sheet&#39;).hidden = true" aria-label="Đóng" class="w-[44px] h-[44px] rounded-full bg-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="submitPlaceReport(event)" class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Nội dung cần chỉnh sửa</span>
+            <select class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Sai giờ mở cửa</option>
+              <option>Sai địa chỉ / vị trí bản đồ</option>
+              <option>Giá tham khảo đã thay đổi</option>
+              <option>Địa điểm đã đóng cửa</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface">Thông tin đúng (nếu có)</span>
+            <input id="report-note" type="text" placeholder="Ví dụ: Quán mở đến 22:00 cuối tuần" class="min-h-[44px] rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </label>
+          <button type="submit" class="w-full min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark">
+            Gửi báo sai cho biên tập viên
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="place-toast" hidden class="fixed bottom-[88px] left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-on-surface text-surface px-lg py-md rounded-lg flex items-center justify-between gap-md z-40">
+      <span id="place-toast-text" class="font-body text-body-md">Đã lưu vào Yêu thích.</span>
+      <button type="button" onclick="document.getElementById(&#39;place-toast&#39;).hidden = true" class="font-label text-label-md text-mint">Đóng</button>
+    </div>
+
+  </div>
+
+  <script>
+    let saved = true;
+    function toggleFavorite() {
+      saved = !saved;
+      const btn = document.getElementById('fav-btn');
+      const icon = document.getElementById('fav-icon');
+      btn.setAttribute('aria-pressed', saved);
+      icon.style.fontVariationSettings = saved ? "'FILL' 1" : "'FILL' 0";
+      btn.className = saved
+        ? 'inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-primary border border-outline-variant'
+        : 'inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface text-on-surface-variant border border-outline-variant';
+      const toast = document.getElementById('place-toast');
+      document.getElementById('place-toast-text').textContent = saved ? 'Đã lưu vào Yêu thích.' : 'Đã bỏ khỏi Yêu thích.';
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    function toggleWeeklyHours() {
+      const el = document.getElementById('weekly-hours');
+      el.hidden = !el.hidden;
+    }
+
+    function submitPlaceReport(e) {
+      e.preventDefault();
+      document.getElementById('report-note').value = '';
+      document.getElementById('report-sheet').hidden = true;
+      const toast = document.getElementById('place-toast');
+      document.getElementById('place-toast-text').textContent = 'Đã gửi báo sai thông tin cho đội ngũ TravelGo.';
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>

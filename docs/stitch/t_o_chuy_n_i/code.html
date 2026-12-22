@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo chuyến đi — TravelGo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00685F',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#004C46',
+        'on-primary-dark': '#FFFFFF',
+        'mint': '#CEFBF3',
+        'on-mint': '#003732',
+        'background': '#FAF8FF',
+        'on-background': '#131B2E',
+        'surface': '#FFFFFF',
+        'on-surface': '#131B2E',
+        'surface-secondary': '#F2F3FF',
+        'on-surface-secondary': '#131B2E',
+        'surface-accent': '#E2E7FF',
+        'on-surface-accent': '#131B2E',
+        'on-surface-variant': '#3D4947',
+        'outline': '#6E7977',
+        'outline-variant': '#E3E7F4',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'success': '#066A61',
+        'on-success': '#FFFFFF',
+        'success-container': '#CEFBF3',
+        'on-success-container': '#003732',
+        'warning': '#8D4D34',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCF',
+        'on-warning-container': '#380D00',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '24px',
+        'page-x': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-x pt-lg pb-md flex items-center justify-between gap-md border-b border-outline-variant bg-surface">
+      <div class="flex items-center gap-md">
+        <a href="../tong-quan/TongQuan.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Quay lại Tổng quan" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-secondary transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tạo chuyến đi</h1>
+      </div>
+      <button type="button" onclick="fillSampleError()" class="min-h-[44px] px-sm font-label text-label-md text-primary hover:underline">
+        Xem lỗi mẫu
+      </button>
+    </header>
+
+    <!-- Form Content -->
+    <main class="flex-1 px-page-x py-xl flex flex-col gap-xl">
+      <form id="trip-form" onsubmit="handleCreateTrip(event)" novalidate class="flex flex-col gap-lg">
+
+        <!-- Tên chuyến đi -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tên chuyến đi *</span>
+          <input id="trip-name" type="text" value="Đà Lạt cùng hội bạn" placeholder="Ví dụ: Đà Lạt cùng hội bạn" aria-describedby="trip-name-error" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <span id="trip-name-error" role="alert" hidden class="font-body text-body-sm text-error" data-design-text-token="body-sm">Vui lòng nhập tên chuyến đi.</span>
+        </label>
+
+        <!-- Điểm đến -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Điểm đến *</span>
+          <input id="trip-dest" type="text" value="Đà Lạt" placeholder="Ví dụ: Đà Lạt, Nha Trang, Huế" aria-describedby="trip-dest-error" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <span id="trip-dest-error" role="alert" hidden class="font-body text-body-sm text-error" data-design-text-token="body-sm">Vui lòng nhập điểm đến trong nước.</span>
+        </label>
+
+        <!-- Ngày đi & Số ngày -->
+        <div class="grid grid-cols-2 gap-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ngày đi</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-md pointer-events-none" aria-hidden="true">calendar_today</span>
+              <input id="trip-date" type="text" value="30/04/2027" placeholder="DD/MM/YYYY" inputmode="numeric" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface pl-[42px] pr-md py-sm font-body text-body-lg text-on-surface placeholder:text-outline tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Có thể để trống</span>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Số ngày *</span>
+            <input id="trip-days" type="number" min="1" max="30" value="3" inputmode="numeric" aria-describedby="trip-days-error" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <span id="trip-days-error" role="alert" hidden class="font-body text-body-sm text-error" data-design-text-token="body-sm">Số ngày từ 1 đến 30.</span>
+          </label>
+        </div>
+
+        <!-- Ngân sách mỗi người -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ngân sách mỗi người (₫)</span>
+          <input id="trip-budget" type="text" value="2.000.000" placeholder="Ví dụ: 2.000.000" inputmode="numeric" class="min-h-[44px] w-full rounded-md border border-outline-variant bg-surface px-lg py-sm font-body text-body-lg text-on-surface placeholder:text-outline tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Có thể để trống hoặc cập nhật sau khi chốt nhóm.</span>
+        </label>
+
+        <!-- Summary helper box -->
+        <div class="bg-surface-secondary rounded-xl p-lg border border-outline-variant flex items-start gap-md">
+          <span class="material-symbols-outlined text-primary text-[20px] mt-xs" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Sau khi tạo chuyến đi, bạn có thể mời bạn bè bằng tên hoặc link mời, dùng lịch trình mẫu biên soạn sẵn và ghi nhận chi phí chung.
+          </p>
+        </div>
+
+        <!-- Submit CTA -->
+        <div class="pt-md flex flex-col gap-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded-md bg-primary text-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tạo chuyến đi</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('dest')) {
+      document.getElementById('trip-dest').value = params.get('dest');
+      document.getElementById('trip-name').value = params.get('dest') + ' cùng hội bạn';
+    }
+    if (params.get('days')) {
+      document.getElementById('trip-days').value = params.get('days');
+    }
+
+    function fillSampleError() {
+      const nameInput = document.getElementById('trip-name');
+      const nameErr = document.getElementById('trip-name-error');
+      nameInput.value = '';
+      nameInput.setAttribute('aria-invalid', 'true');
+      nameInput.classList.remove('border-outline-variant');
+      nameInput.classList.add('border-error');
+      nameErr.hidden = false;
+      nameInput.focus();
+    }
+
+    function handleCreateTrip(e) {
+      e.preventDefault();
+      let valid = true;
+      const nameInput = document.getElementById('trip-name');
+      const nameErr = document.getElementById('trip-name-error');
+      const destInput = document.getElementById('trip-dest');
+      const destErr = document.getElementById('trip-dest-error');
+      const daysInput = document.getElementById('trip-days');
+      const daysErr = document.getElementById('trip-days-error');
+
+      if (!nameInput.value.trim()) {
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.classList.add('border-error');
+        nameErr.hidden = false;
+        valid = false;
+      } else {
+        nameInput.removeAttribute('aria-invalid');
+        nameInput.classList.remove('border-error');
+        nameErr.hidden = true;
+      }
+
+      if (!destInput.value.trim()) {
+        destInput.setAttribute('aria-invalid', 'true');
+        destInput.classList.add('border-error');
+        destErr.hidden = false;
+        valid = false;
+      } else {
+        destInput.removeAttribute('aria-invalid');
+        destInput.classList.remove('border-error');
+        destErr.hidden = true;
+      }
+
+      const daysVal = parseInt(daysInput.value, 10);
+      if (isNaN(daysVal) || daysVal < 1 || daysVal > 30) {
+        daysInput.setAttribute('aria-invalid', 'true');
+        daysInput.classList.add('border-error');
+        daysErr.hidden = false;
+        valid = false;
+      } else {
+        daysInput.removeAttribute('aria-invalid');
+        daysInput.classList.remove('border-error');
+        daysErr.hidden = true;
+      }
+
+      if (valid) {
+        const submitBtn = document.querySelector('#trip-form button[type="submit"]');
+        const link = document.createElement('a');
+        link.href = '../lich-trinh/LichTrinh.html';
+        link.className = 'w-full inline-flex items-center justify-center min-h-[48px] px-xl py-md rounded-md bg-primary-dark text-on-primary font-label text-label-lg';
+        link.textContent = 'Đã tạo! Mở lịch trình chuyến đi →';
+        submitBtn.replaceWith(link);
+      }
+    }
+  </script>
+
+
+</body></html>
