@@ -1,10 +1,28 @@
-# TravelGo – Tài liệu phân tích nghiệp vụ
+# TravelGo – Portfolio Business Analyst
 
 - **Người biên soạn:** Nguyen Hong ([Chimsedinang605](https://github.com/Chimsedinang605)).
 - **Vai trò:** Business Analyst (BA) – phân tích nghiệp vụ và biên soạn bộ tài liệu TravelGo.
 - **Kho tài liệu:** [Chimsedinang605/D-cBA-TravelGo](https://github.com/Chimsedinang605/D-cBA-TravelGo).
 
-Xem [mục lục tài liệu BA](docs/ba/README_BA.md) để đọc PRD, yêu cầu, user story, use case, luồng nghiệp vụ và các tài liệu liên quan.
+TravelGo là đề án ứng dụng hỗ trợ nhóm lập kế hoạch du lịch nội địa: tạo chuyến, mời thành viên, thống nhất lịch trình và theo dõi chi phí. Hồ sơ này cho thấy cách tôi chuyển bài toán sản phẩm thành yêu cầu, luồng nghiệp vụ và ca kiểm thử. [PRD](docs/ba/PRD.md) ghi rõ các giả thuyết, phạm vi đề xuất và quyết định còn chờ xác nhận.
+
+## Portfolio BA · lộ trình xem nhanh cho HR
+
+| Minh chứng | Xem trực tiếp | Điều thể hiện |
+|---|---|---|
+| Bối cảnh và phạm vi | [PRD](docs/ba/PRD.md) · [Vấn đề sản phẩm](docs/ba/01_product_scope_and_problem.md) | Xác định người dùng, bài toán, mục tiêu và ranh giới MVP đề xuất |
+| User Story | [Danh sách User Story](docs/ba/user-stories/user-stories.md) | Viết nhu cầu theo vai trò, giá trị và mức ưu tiên |
+| Use Case | [Danh mục 11 Use Case](docs/ba/use-cases/README.md) · [UC-02: Tạo chuyến đi](docs/ba/use-cases/UC-02-create-trip.md) | Đặc tả tác nhân, điều kiện, luồng chính và ngoại lệ |
+| Acceptance Criteria | [Bộ tiêu chí chấp nhận](docs/ba/07_acceptance_criteria.md) · [AC của US-04](docs/ba/user-stories/user-stories.md#bộ-tiêu-chí-chấp-nhận-khởi-đầu--us-04-tạo-chuyến-đi) | Chuyển yêu cầu thành điều kiện có thể kiểm thử |
+| Sơ đồ luồng | [Luồng chính và sơ đồ Mermaid](docs/ba/flows/MAIN_USER_FLOW.md) · [Sơ đồ theo actor](docs/ba/flows/ACTOR_ACTIVITY_DIAGRAMS.md) · [Luồng tạo và quản lý chuyến](docs/ba/flows/trip-management-flow.md) | Mô tả đường đi của người dùng và các nhánh quyết định |
+| Prototype | [Màn hình tạo chuyến](docs/stitch/t_o_chuy_n_i/code.html) · [Lịch trình](docs/stitch/chi_ti_t_chuy_n_i_l_ch_tr_nh/code.html) · [Bình chọn](docs/stitch/xu_t_b_nh_ch_n/code.html) · [Design System](docs/stitch/travelgo_design_system.md) | Đối chiếu yêu cầu với bản thiết kế màn hình |
+| Test case và kết quả | [Bảng test case, kết quả (PDF)](docs/Testing/test-case-and-result.pdf) · [Kết quả API (JSON)](docs/Testing/ba-api-results.json) · [Ảnh minh chứng](docs/Testing/envidence) | Theo dõi kết quả kiểm thử và truy vết về use case |
+
+**Ví dụ đọc xuyên suốt:** [US-04: Tạo chuyến](docs/ba/user-stories/user-stories.md#bộ-tiêu-chí-chấp-nhận-khởi-đầu--us-04-tạo-chuyến-đi) → [UC-02](docs/ba/use-cases/UC-02-create-trip.md) → [luồng quản lý chuyến](docs/ba/flows/trip-management-flow.md) → [prototype tạo chuyến](docs/stitch/t_o_chuy_n_i/code.html) → [test case và kết quả](docs/Testing/test-case-and-result.pdf) (nhóm BA-02). Chuỗi này minh họa cách một nhu cầu được đặc tả rồi kiểm tra.
+
+**Trạng thái minh chứng:** Bộ tài liệu BA là đề xuất, chưa có xác nhận phê duyệt đầy đủ của PO. PDF lưu **38/38 ca use case Pass** và **13/13 ca API Pass**; tệp JSON của lần chạy ngày **18/12/2026** có **14 ca API: 13 Pass, 1 Fail**. BA-API-14 liên quan lịch sử điều chỉnh khoản chi cần kiểm tra lại cách đo trước khi kết luận hành vi ứng dụng. Đây là kết quả đã lưu, không phải kết quả chạy lại trên phiên bản hiện tại. Các file HTML Stitch là bản xuất thiết kế; trên GitHub liên kết mở mã HTML, cần tải repo và mở trong trình duyệt để xem giao diện. Khung prototype tổng còn thiếu đường dẫn màn hình nên chưa được giới thiệu là bản tương tác hoàn chỉnh.
+
+Xem [mục lục tài liệu BA đầy đủ](docs/ba/README_BA.md) và [ma trận truy vết](docs/ba/12_traceability_matrix.md) nếu muốn đọc sâu hơn. Ma trận dùng một số mã cũ; khi có khác biệt, đối chiếu với User Story và Use Case ở bảng trên.
 
 ## Thiết kế giao diện Stitch
 
