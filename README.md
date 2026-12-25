@@ -6,7 +6,7 @@
 
 TravelGo là đề án ứng dụng hỗ trợ nhóm lập kế hoạch du lịch nội địa: tạo chuyến, mời thành viên, thống nhất lịch trình và theo dõi chi phí. Hồ sơ này cho thấy cách tôi chuyển bài toán sản phẩm thành yêu cầu, luồng nghiệp vụ và ca kiểm thử. [PRD](docs/ba/PRD.md) ghi rõ các giả thuyết, phạm vi đề xuất và quyết định còn chờ xác nhận.
 
-## Portfolio BA · lộ trình xem nhanh cho HR
+## Portfolio BA ·
 
 | Minh chứng | Xem trực tiếp | Điều thể hiện |
 |---|---|---|
